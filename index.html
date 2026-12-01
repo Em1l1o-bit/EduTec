@@ -1,0 +1,3728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>EduTec by GEMA++ | Plataforma Académica ITSH</title>
+  <style>
+    /* ==========================================================================
+       SISTEMA DE DISEÑO MINIMALISTA EDUTEC (GEMA++ • MODO CLARO)
+       100% CSS nativo autocontenido • Sin dependencias externas
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --sidebar-bg: #233036;
+      --sidebar-border: #1A252A;
+      --sidebar-text: #CBD5E1;
+      --sidebar-muted: #8FA3AD;
+      --sidebar-hover: rgba(255, 255, 255, 0.07);
+
+      --app-bg: #F4F7F8;
+      --card-bg: #FFFFFF;
+      --card-border: #E2E8F0;
+      --card-shadow: 0 2px 10px rgba(30, 41, 59, 0.04);
+      --card-shadow-hover: 0 8px 22px rgba(30, 41, 59, 0.08);
+
+      --accent: #24B39E;
+      --accent-hover: #1D9684;
+      --accent-soft: #E6F7F4;
+      --accent-soft-border: #BCECE4;
+
+      --emerald: #10B981;
+      --blue: #0284C7;
+      --blue-soft: #E0F2FE;
+      --danger: #EF4444;
+      --danger-soft: #FEF2F2;
+      --danger-border: #FECACA;
+
+      --text-main: #1E293B;
+      --text-secondary: #64748B;
+      --text-subtle: #94A3B8;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background-color: var(--app-bg);
+      color: var(--text-main);
+      font-family: 'Montserrat', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Scrollbars minimalistas */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    .sidebar-left ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); }
+
+    /* ==========================================================================
+       CONTENEDOR PRINCIPAL Y SIMULADOR DE VISTA CELULAR
+       ========================================================================== */
+    .viewport-wrapper {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s ease, padding 0.3s ease;
+    }
+
+    .app-shell {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--app-bg);
+      position: relative;
+      overflow: hidden;
+      transition: width 0.3s ease, height 0.3s ease, border-radius 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    body.phone-mode .viewport-wrapper {
+      padding: 18px;
+      background: linear-gradient(135deg, #D9E6EA 0%, #EDF3F5 50%, #D0E1E6 100%);
+    }
+
+    body.phone-mode .app-shell {
+      width: 400px;
+      height: 92vh;
+      max-height: 840px;
+      border-radius: 38px;
+      border: 10px solid #1E293B;
+      box-shadow: 0 28px 65px rgba(30, 41, 59, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.6);
+    }
+
+    /* ==========================================================================
+       1. BARRA SUPERIOR (HEADER BLANCO MINIMALISTA)
+       ========================================================================== */
+    .topbar {
+      height: 62px;
+      background-color: var(--card-bg);
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      flex-shrink: 0;
+      z-index: 40;
+      gap: 10px;
+      position: relative;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .hamburger-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--app-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background-color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(36, 179, 158, 0.25);
+    }
+
+    .brand-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .brand-title span { color: var(--accent); }
+
+    .brand-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: var(--app-bg);
+      color: var(--text-secondary);
+      border: 1px solid var(--card-border);
+      white-space: nowrap;
+    }
+
+    .topbar-center {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .savings-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      border-radius: 99px;
+      padding: 5px 12px;
+      font-size: 11.5px;
+      color: #146E61;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+
+    .savings-pill:hover {
+      background: #D4F3EE;
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .savings-pill strong {
+      color: #0D4F45;
+      font-weight: 800;
+    }
+
+    .savings-edit-ico {
+      opacity: 0.75;
+      display: inline-flex;
+      margin-left: 2px;
+    }
+
+    .savings-pill strong {
+      color: #0D4F45;
+      font-weight: 800;
+    }
+
+    .sim-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 11.8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .sim-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .icon-circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--app-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s;
+    }
+
+    .icon-circle-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-soft-border);
+      color: var(--accent);
+    }
+
+    .badge-dot {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 99px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--card-bg);
+    }
+
+    .badge-dot.danger { background: var(--danger); }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--app-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 99px;
+      padding: 4px 11px 4px 4px;
+      flex-shrink: 0;
+    }
+
+    .user-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .user-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .user-name {
+      font-size: 11.8px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .user-id {
+      font-size: 10px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       2. WORKSPACE (SIDEBAR #233036 + ESCENARIO #F4F7F8 + MIEMBROS)
+       ========================================================================== */
+    .workspace {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+      z-index: 45;
+    }
+
+    .drawer-backdrop.open { display: block; }
+
+    /* --- SIDEBAR IZQUIERDO --- */
+    .sidebar-left {
+      width: 266px;
+      background-color: var(--sidebar-bg);
+      border-right: 1px solid var(--sidebar-border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      z-index: 50;
+      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .sidebar-brand {
+      padding: 14px 16px 10px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sidebar-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .sidebar-brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.1;
+    }
+
+    .sidebar-brand-sub {
+      font-size: 10.5px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .reset-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--sidebar-muted);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .reset-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    .sidebar-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .side-section-label {
+      font-size: 9.8px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sidebar-muted);
+      padding: 0 9px 6px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Selector Campus */
+    .campus-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .campus-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      color: var(--sidebar-text);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      position: relative;
+    }
+
+    .campus-btn:hover { background: var(--sidebar-hover); }
+
+    .campus-btn.active {
+      background: rgba(36, 179, 158, 0.16);
+      border-color: rgba(36, 179, 158, 0.35);
+      color: #FFFFFF;
+    }
+
+    .campus-btn.locked-active {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #FFFFFF;
+    }
+
+    .campus-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .ca-itsh { background: var(--accent); color: #FFFFFF; }
+    .ca-ext { background: rgba(255, 255, 255, 0.1); color: var(--sidebar-text); }
+
+    .campus-info { flex: 1; min-width: 0; }
+    .campus-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #FFFFFF;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .campus-sub { font-size: 9.8px; color: var(--sidebar-muted); display: block; }
+
+    .verified-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+      flex-shrink: 0;
+    }
+
+    /* Botones de Navegación */
+    .nav-list { display: flex; flex-direction: column; gap: 2px; }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: transparent;
+      border: none;
+      color: var(--sidebar-text);
+      font-size: 12.4px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      position: relative;
+      transition: all 0.15s ease;
+      gap: 6px;
+    }
+
+    .nav-item:hover {
+      background: var(--sidebar-hover);
+      color: #FFFFFF;
+    }
+
+    .nav-item.active {
+      background: rgba(36, 179, 158, 0.18);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 5px;
+      bottom: 5px;
+      width: 3.5px;
+      border-radius: 0 4px 4px 0;
+      background: var(--accent);
+    }
+
+    .nav-item.active .nav-icon { color: var(--accent); }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .nav-item-left span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-icon {
+      color: var(--sidebar-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .side-badge {
+      font-size: 9.8px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: rgba(36, 179, 158, 0.22);
+      color: #6CE5D2;
+      flex-shrink: 0;
+    }
+
+    .side-badge.new-pulse {
+      background: var(--emerald);
+      color: #FFFFFF;
+      animation: popIn 0.35s ease;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.7); opacity: 0; }
+      70% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .empty-groups-note {
+      font-size: 11px;
+      color: var(--sidebar-muted);
+      padding: 6px 10px;
+      font-style: italic;
+      opacity: 0.85;
+    }
+
+    /* Pie del Sidebar */
+    .sidebar-footer {
+      padding: 11px 14px;
+      border-top: 1px solid var(--sidebar-border);
+      background: rgba(0, 0, 0, 0.14);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .side-foot-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 11.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .online-status-dot {
+      position: absolute;
+      bottom: -1px;
+      right: -1px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald);
+      border: 2px solid var(--sidebar-bg);
+    }
+
+    .side-foot-name { font-size: 12px; font-weight: 700; color: #FFFFFF; display: block; }
+    .side-foot-role { font-size: 10px; color: var(--emerald); font-weight: 600; display: block; }
+
+    /* ==========================================================================
+       3. ESCENARIO CENTRAL (#F4F7F8)
+       ========================================================================== */
+    .main-stage {
+      flex: 1;
+      background-color: var(--app-bg);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .stage-columns {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .stage-main-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .stage-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 26px 90px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeSoft 0.18s ease;
+    }
+
+    @keyframes fadeSoft {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .view-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .view-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+
+    .view-subtitle {
+      font-size: 12.3px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .online-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.2px;
+      font-weight: 700;
+      color: #0F766E;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      padding: 5px 11px;
+      border-radius: 99px;
+    }
+
+    .online-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    /* Botones reutilizables */
+    .btn-primary {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 12.3px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-outline {
+      border: 1.5px solid var(--accent);
+      border-radius: 10px;
+      padding: 8px 14px;
+      background: #FFFFFF;
+      color: var(--accent);
+      font-size: 12.3px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+    .btn-outline:hover { background: var(--accent-soft); }
+
+    .btn-danger-soft {
+      border: 1px solid var(--danger-border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+    .btn-danger-soft:hover {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+
+    /* --- PANEL DERECHO DE MIEMBROS (OPCIONAL EN DESKTOP) --- */
+    .members-panel {
+      width: 220px;
+      background: var(--card-bg);
+      border-left: 1px solid var(--card-border);
+      padding: 16px 14px;
+      overflow-y: auto;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .members-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+    }
+
+    .member-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .member-av {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .member-av::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      border: 2px solid #FFFFFF;
+    }
+
+    .member-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .member-role {
+      font-size: 10px;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    /* --- VISTA 1: COMPRAS COMPARTIDAS --- */
+    .mint-banner {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      border-radius: 15px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mint-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mint-banner-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: #FFFFFF;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(36, 179, 158, 0.14);
+    }
+
+    .mint-banner-title { font-size: 13.8px; font-weight: 800; color: #134E4A; }
+    .mint-banner-desc { font-size: 11.8px; color: #2E6F67; }
+
+    .filter-chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-secondary);
+      padding: 6px 13px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .chip-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .chip-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .product-top { display: flex; gap: 13px; align-items: flex-start; }
+
+    .product-thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 13px;
+      background: var(--app-bg);
+      border: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .product-info { flex: 1; min-width: 0; }
+
+    .product-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .product-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .fav-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .fav-btn:hover, .fav-btn.active { color: var(--danger); background: var(--danger-soft); }
+
+    .seller-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+      flex-wrap: wrap;
+    }
+
+    .seller-name { font-size: 11.3px; font-weight: 600; color: var(--text-secondary); }
+    .gema-tag {
+      font-size: 9.2px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--accent-soft);
+      color: #0F766E;
+    }
+
+    .product-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 5px;
+      flex-wrap: wrap;
+    }
+
+    .product-price { font-size: 15.5px; font-weight: 800; color: var(--accent); }
+    .product-price-note { font-size: 11px; color: var(--text-subtle); font-weight: 600; }
+    .product-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.45; }
+
+    .progress-wrap { display: flex; flex-direction: column; gap: 5px; }
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 99px;
+      background: #E9F0F2;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    /* --- VISTA 2: GRUPOS DE ESTUDIO --- */
+    .study-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .study-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .study-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .study-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .study-title { font-size: 15.5px; font-weight: 800; color: var(--text-main); line-height: 1.25; }
+
+    .check-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--emerald);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .study-coord { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-top: 4px; }
+    .study-schedule {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 3px 9px;
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+    .study-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 10px;
+    }
+
+    .study-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* --- VISTA 3: TABLERO DE NOTICIAS --- */
+    .news-tabs {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      border-bottom: 1px solid var(--card-border);
+      overflow-x: auto;
+    }
+
+    .news-tab {
+      background: transparent;
+      border: none;
+      padding: 8px 4px 10px 4px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-subtle);
+      cursor: pointer;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .news-tab.active { color: var(--text-main); }
+    .news-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 2.5px;
+      border-radius: 99px;
+      background: var(--accent);
+    }
+
+    .news-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .news-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 15px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .news-card:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--card-shadow-hover);
+      border-color: var(--accent-soft-border);
+    }
+
+    .news-ico-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .news-content { flex: 1; min-width: 0; }
+    .news-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+    .news-cat {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+    .readonly-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 99px;
+      background: var(--accent-soft);
+      color: #0F766E;
+    }
+    .news-title { font-size: 14.5px; font-weight: 800; color: var(--text-main); margin-bottom: 4px; }
+    .news-desc { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+    .news-time { font-size: 11px; font-weight: 600; color: var(--text-subtle); }
+
+    .readonly-footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      padding: 10px 14px;
+      background: #E8EFF2;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    /* --- VISTA 4: CHATS INTERACTIVOS (CARRERAS Y GRUPOS) --- */
+    .chat-list { display: flex; flex-direction: column; gap: 11px; }
+
+    .msg-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 15px;
+      padding: 13px 15px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      position: relative;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .msg-card.own-msg {
+      background: #F0FBF9;
+      border-color: var(--accent-soft-border);
+    }
+
+    .msg-card.removing {
+      opacity: 0;
+      transform: translateX(16px);
+    }
+
+    .msg-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .msg-body { flex: 1; min-width: 0; }
+
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .msg-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .msg-author { font-size: 12.8px; font-weight: 800; color: var(--text-main); }
+
+    .role-pill {
+      font-size: 9.2px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+      text-transform: uppercase;
+    }
+    .role-docente { background: var(--blue-soft); color: var(--blue); }
+    .role-gema { background: var(--accent-soft); color: #0F766E; }
+    .role-estudiante { background: #F1F5F9; color: var(--text-secondary); }
+
+    .msg-time { font-size: 10.8px; color: var(--text-subtle); font-weight: 600; }
+    .msg-text { font-size: 13px; color: var(--text-main); line-height: 1.5; word-wrap: break-word; }
+
+    .msg-delete-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-subtle);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+
+    .msg-delete-btn:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .msg-reactions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .react-btn {
+      border: 1px solid var(--card-border);
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      border-radius: 99px;
+      padding: 2px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+
+    .react-btn:hover { border-color: var(--accent); }
+    .react-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #0F766E;
+    }
+
+    /* Barra de Escritura */
+    .chat-composer {
+      padding: 11px 22px;
+      background: var(--card-bg);
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .chat-input {
+      flex: 1;
+      background: var(--app-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 99px;
+      padding: 10px 16px;
+      color: var(--text-main);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      min-width: 0;
+    }
+    .chat-input:focus { border-color: var(--accent); background: #FFFFFF; }
+
+    .send-btn {
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 99px;
+      padding: 10px 17px;
+      font-size: 12.3px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .send-btn:hover { background: var(--accent-hover); }
+
+    /* --- PANTALLA DE ACCESO DENEGADO --- */
+    .denied-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    .denied-card {
+      max-width: 460px;
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 30px 26px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(30, 41, 59, 0.08);
+    }
+
+    .denied-ico-box {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px auto;
+      border-radius: 18px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .denied-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--danger);
+      background: var(--danger-soft);
+      padding: 4px 11px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+
+    .denied-title { font-size: 18px; font-weight: 800; color: var(--text-main); margin-bottom: 8px; }
+    .denied-desc { font-size: 12.8px; color: var(--text-secondary); line-height: 1.55; margin-bottom: 16px; }
+
+    .denied-info-box {
+      background: var(--app-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .denied-info-box strong { color: var(--text-main); }
+
+    /* ==========================================================================
+       4. PESTAÑA FLOTANTE DE CARRITO + PANEL DESLIZANTE
+       ========================================================================== */
+    .floating-cart-btn {
+      position: absolute;
+      bottom: 22px;
+      right: 24px;
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 99px;
+      padding: 11px 18px;
+      box-shadow: 0 10px 26px rgba(36, 179, 158, 0.36);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      z-index: 44;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .floating-cart-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .fc-count {
+      background: #FFFFFF;
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 800;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fc-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.15;
+    }
+
+    .fc-label { font-size: 11.5px; font-weight: 800; }
+    .fc-total { font-size: 10.5px; opacity: 0.92; font-weight: 600; }
+
+    /* Drawer de Carrito */
+    .cart-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+      z-index: 70;
+      display: none;
+      justify-content: flex-end;
+    }
+    .cart-overlay.open { display: flex; }
+
+    .cart-drawer {
+      width: 100%;
+      max-width: 380px;
+      height: 100%;
+      background: var(--card-bg);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 36px rgba(15, 23, 42, 0.18);
+      animation: slideLeft 0.22s ease;
+    }
+
+    @keyframes slideLeft {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+
+    .cart-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cart-header h3 { font-size: 15.5px; font-weight: 800; color: var(--text-main); }
+
+    .close-ico-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--card-border);
+      background: var(--app-bg);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .cart-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 10px 16px;
+      gap: 8px;
+      border-bottom: 1px solid var(--card-border);
+      background: var(--app-bg);
+    }
+
+    .cart-tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .cart-tab-btn.active {
+      background: #FFFFFF;
+      border-color: var(--card-border);
+      color: var(--accent);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+    }
+
+    .cart-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      border: 1px solid var(--card-border);
+      border-radius: 13px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--app-bg);
+    }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .cart-item-title { font-size: 12.8px; font-weight: 800; color: var(--text-main); line-height: 1.3; }
+    .cart-item-seller { font-size: 11px; color: var(--text-secondary); }
+
+    .cart-item-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 3px 6px;
+    }
+
+    .qty-btn {
+      width: 22px;
+      height: 22px;
+      border: none;
+      background: var(--app-bg);
+      color: var(--text-main);
+      border-radius: 6px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .cart-footer {
+      padding: 14px 18px;
+      border-top: 1px solid var(--card-border);
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cart-summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .cart-summary-row.total {
+      font-size: 15px;
+      color: var(--text-main);
+      font-weight: 800;
+    }
+
+    .order-card {
+      border: 1px solid var(--accent-soft-border);
+      background: var(--accent-soft);
+      border-radius: 13px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .order-folio { font-size: 12px; font-weight: 800; color: #0F766E; }
+    .order-meta { font-size: 11.2px; color: #2E6F67; }
+
+    /* ==========================================================================
+       5. MODALES LIMPIOS (PUBLICAR PRODUCTO, CREAR GRUPO, DETALLE NOTICIA)
+       ========================================================================== */
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(2px);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 430px;
+      background: var(--card-bg);
+      border-radius: 18px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+      overflow: hidden;
+      animation: fadeSoft 0.18s ease;
+    }
+
+    .modal-header {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 { font-size: 15px; font-weight: 800; color: var(--text-main); }
+
+    .modal-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-label { font-size: 11.8px; font-weight: 700; color: var(--text-main); }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      background: var(--app-bg);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12.8px;
+      outline: none;
+    }
+    .form-input:focus, .form-select:focus { border-color: var(--accent); background: #FFFFFF; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* Estilos del Modal Mi Ahorro Personal */
+    .savings-hero {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .savings-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .savings-amount-big {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0D4F45;
+      letter-spacing: -0.02em;
+    }
+
+    .savings-pct-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: #0F766E;
+      background: #FFFFFF;
+      padding: 3px 9px;
+      border-radius: 99px;
+      border: 1px solid var(--accent-soft-border);
+    }
+
+    .savings-goal-label {
+      font-size: 11.8px;
+      font-weight: 600;
+      color: #2E6F67;
+    }
+
+    .savings-divider {
+      height: 1px;
+      background: var(--card-border);
+      margin: 2px 0;
+    }
+
+    .savings-subhead {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .quick-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .savings-history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--app-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      font-size: 12px;
+    }
+
+    .history-concept {
+      font-weight: 700;
+      color: var(--text-main);
+      display: block;
+    }
+
+    .history-date {
+      font-size: 10.5px;
+      color: var(--text-subtle);
+    }
+
+    .history-amount {
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .history-amount.add { color: var(--emerald); }
+    .history-amount.sub { color: var(--danger); }
+
+    /* --- TOAST --- */
+    .toast-banner {
+      position: absolute;
+      top: 74px;
+      right: 20px;
+      background: #1E293B;
+      color: #FFFFFF;
+      padding: 10px 15px;
+      border-radius: 12px;
+      font-size: 12.2px;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.24);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 95;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: all 0.22s ease;
+    }
+    .toast-banner.show { opacity: 1; transform: translateY(0); }
+
+    /* --- BARRA INFERIOR MÓVIL --- */
+    .mobile-nav {
+      display: none;
+      height: 60px;
+      background: var(--card-bg);
+      border-top: 1px solid var(--card-border);
+      grid-template-columns: repeat(4, 1fr);
+      flex-shrink: 0;
+      z-index: 42;
+    }
+
+    .mob-nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 10.2px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mob-nav-btn.active { color: var(--accent); }
+
+    .hidden { display: none !important; }
+
+    /* ==========================================================================
+       RESPONSIVIDAD MÓVIL Y MODO SIMULADOR CELULAR
+       ========================================================================== */
+    @media (max-width: 980px) {
+      .members-panel { display: none !important; }
+    }
+
+    @media (max-width: 820px) {
+      .hamburger-btn { display: flex; }
+      .savings-pill, .brand-tag, .user-meta { display: none; }
+      .user-pill { padding: 3px; }
+      .topbar { padding: 0 12px; }
+      .sidebar-left {
+        position: absolute;
+        top: 0; left: 0; bottom: 0;
+        transform: translateX(-105%);
+        box-shadow: 12px 0 36px rgba(15, 23, 42, 0.35);
+      }
+      .sidebar-left.open { transform: translateX(0); }
+      .market-grid, .study-grid { grid-template-columns: 1fr; }
+      .stage-body { padding: 15px 15px 88px 15px; }
+      .chat-composer { padding: 10px 12px; }
+      .mobile-nav { display: grid; }
+      .floating-cart-btn { bottom: 72px; right: 14px; padding: 9px 14px; }
+      .toast-banner { left: 12px; right: 12px; top: 68px; }
+    }
+
+    body.phone-mode .members-panel { display: none !important; }
+    body.phone-mode .hamburger-btn { display: flex; }
+    body.phone-mode .savings-pill,
+    body.phone-mode .brand-tag,
+    body.phone-mode .user-meta { display: none; }
+    body.phone-mode .user-pill { padding: 3px; }
+    body.phone-mode .topbar { padding: 0 12px; }
+    body.phone-mode .sidebar-left {
+      position: absolute;
+      top: 0; left: 0; bottom: 0;
+      transform: translateX(-105%);
+      box-shadow: 12px 0 36px rgba(15, 23, 42, 0.35);
+    }
+    body.phone-mode .sidebar-left.open { transform: translateX(0); }
+    body.phone-mode .market-grid,
+    body.phone-mode .study-grid { grid-template-columns: 1fr; }
+    body.phone-mode .stage-body { padding: 14px 14px 86px 14px; }
+    body.phone-mode .chat-composer { padding: 9px 11px; }
+    body.phone-mode .mobile-nav { display: grid; }
+    body.phone-mode .floating-cart-btn { bottom: 72px; right: 14px; padding: 9px 14px; }
+    body.phone-mode .toast-banner { left: 12px; right: 12px; top: 68px; }
+  </style>
+</head>
+<body>
+
+  <div class="viewport-wrapper">
+    <div class="app-shell">
+
+      <!-- ====================================================================
+           1. HEADER SUPERIOR
+           ==================================================================== -->
+      <header class="topbar">
+        <div class="brand-group">
+          <button class="hamburger-btn" onclick="toggleDrawer()" aria-label="Abrir menú">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+
+          <div class="logo-mark" title="EduTec por GEMA++">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+          </div>
+
+          <div class="brand-text">
+            <span class="brand-title">Edu<span>Tec</span></span>
+            <span class="brand-tag">ITSH • GEMA++</span>
+          </div>
+        </div>
+
+        <div class="topbar-center">
+          <button class="savings-pill" onclick="openSavingsModal()" title="Editar Mi Ahorro Personal">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+            <span>Mi Ahorro Personal: <strong id="global-savings">$850 MXN</strong></span>
+            <span class="savings-edit-ico">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </span>
+          </button>
+
+          <button class="sim-btn" onclick="togglePhoneMode()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <span id="sim-btn-label">Simular Vista Celular</span>
+          </button>
+        </div>
+
+        <div class="topbar-right">
+          <button class="icon-circle-btn" onclick="openCart('cart')" aria-label="Abrir carrito" title="Mi Carrito">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span id="header-cart-badge" class="badge-dot hidden">0</span>
+          </button>
+
+          <div class="user-pill">
+            <div class="user-avatar">EL</div>
+            <div class="user-meta">
+              <span class="user-name">Emilio Lara Corza</span>
+              <span class="user-id">25070005 • GEMA++ DEV</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ====================================================================
+           2. WORKSPACE
+           ==================================================================== -->
+      <div class="workspace">
+        <div id="drawer-backdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
+
+        <!-- SIDEBAR IZQUIERDO (#233036) -->
+        <aside id="sidebar-left" class="sidebar-left">
+          <div class="sidebar-brand">
+            <div class="sidebar-brand-left">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#24B39E" stroke-width="2.3"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              <div>
+                <div class="sidebar-brand-title">EduTec</div>
+                <div class="sidebar-brand-sub">por GEMA++</div>
+              </div>
+            </div>
+            <button class="reset-btn" onclick="resetDemo()" title="Restablecer datos de prueba">Reiniciar Demo</button>
+          </div>
+
+          <div class="sidebar-scroll">
+            <!-- RED DE TECNOLÓGICOS TECNM -->
+            <div>
+              <div class="side-section-label"><span>RED DE TECNOLÓGICOS TECNM</span></div>
+              <div class="campus-list">
+                <button id="btn-campus-itsh" class="campus-btn active" onclick="selectCampus('itsh')">
+                  <div class="campus-avatar ca-itsh">ITSH</div>
+                  <div class="campus-info">
+                    <span class="campus-name">ITS Huetamo</span>
+                    <span class="campus-sub">Huetamo, Mich.</span>
+                  </div>
+                  <span class="verified-dot" title="Campus verificado"></span>
+                </button>
+                <button id="btn-campus-itm" class="campus-btn" onclick="selectCampus('itm')">
+                  <div class="campus-avatar ca-ext">ITM</div>
+                  <div class="campus-info">
+                    <span class="campus-name">IT Morelia</span>
+                    <span class="campus-sub">Acceso restringido</span>
+                  </div>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8FA3AD" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </button>
+                <button id="btn-campus-itlac" class="campus-btn" onclick="selectCampus('itlac')">
+                  <div class="campus-avatar ca-ext">ITLAC</div>
+                  <div class="campus-info">
+                    <span class="campus-name">IT Lázaro Cárdenas</span>
+                    <span class="campus-sub">Acceso restringido</span>
+                  </div>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8FA3AD" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- COMUNIDAD Y ECONOMÍA -->
+            <div>
+              <div class="side-section-label"><span>COMUNIDAD Y ECONOMÍA</span></div>
+              <div class="nav-list">
+                <button id="nav-compras" class="nav-item active" onclick="selectSection('compras')">
+                  <div class="nav-item-left">
+                    <span class="nav-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span>
+                    <span>Compras Compartidas</span>
+                  </div>
+                  <span id="badge-offers-count" class="side-badge">4</span>
+                </button>
+
+                <button id="nav-grupos" class="nav-item" onclick="selectSection('grupos')">
+                  <div class="nav-item-left">
+                    <span class="nav-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                    <span>Grupos de Estudio</span>
+                  </div>
+                  <span id="badge-groups-count" class="side-badge">4</span>
+                </button>
+
+                <button id="nav-noticias" class="nav-item" onclick="selectSection('noticias')">
+                  <div class="nav-item-left">
+                    <span class="nav-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/></svg></span>
+                    <span>Tablero de Noticias</span>
+                  </div>
+                  <span class="side-badge">4</span>
+                </button>
+
+                <button id="nav-anuncios" class="nav-item" onclick="selectSection('anuncios')">
+                  <div class="nav-item-left">
+                    <span class="nav-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
+                    <span>Anuncios Docentes</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- SECCIÓN DINÁMICA: MIS GRUPOS DE ESTUDIO -->
+            <div>
+              <div class="side-section-label"><span>MIS GRUPOS DE ESTUDIO</span></div>
+              <div id="sidebar-my-groups" class="nav-list">
+                <div class="empty-groups-note">Aún no te unes a ningún grupo</div>
+              </div>
+            </div>
+
+            <!-- CANALES POR CARRERA -->
+            <div>
+              <div class="side-section-label"><span>CANALES POR CARRERA</span></div>
+              <div class="nav-list">
+                <button id="nav-sistemas" class="nav-item" onclick="selectSection('sistemas')">
+                  <div class="nav-item-left"><span class="nav-icon">#</span><span>ing-sistemas-comp</span></div>
+                </button>
+                <button id="nav-industrial" class="nav-item" onclick="selectSection('industrial')">
+                  <div class="nav-item-left"><span class="nav-icon">#</span><span>ing-industrial</span></div>
+                </button>
+                <button id="nav-gestion" class="nav-item" onclick="selectSection('gestion')">
+                  <div class="nav-item-left"><span class="nav-icon">#</span><span>ing-gestion-empresarial</span></div>
+                </button>
+                <button id="nav-agronomia" class="nav-item" onclick="selectSection('agronomia')">
+                  <div class="nav-item-left"><span class="nav-icon">#</span><span>ing-agronomia</span></div>
+                </button>
+                <button id="nav-contaduria" class="nav-item" onclick="selectSection('contaduria')">
+                  <div class="nav-item-left"><span class="nav-icon">#</span><span>lic-contaduria</span></div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-footer">
+            <div class="side-foot-avatar">
+              EL
+              <span class="online-status-dot"></span>
+            </div>
+            <div style="min-width: 0;">
+              <span class="side-foot-name">Emilio Lara Corza</span>
+              <span class="side-foot-role">En línea • 25070005</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- ESCENARIO CENTRAL -->
+        <main class="main-stage">
+          <div id="stage-columns" class="stage-columns">
+            <div class="stage-main-col">
+              <div id="stage-body" class="stage-body"></div>
+
+              <!-- Barra de escritura en chats -->
+              <form id="chat-composer" class="chat-composer hidden" onsubmit="handleSendMessage(event)">
+                <input id="chat-input" class="chat-input" type="text" autocomplete="off" placeholder="Escribe un mensaje..." />
+                <button type="submit" class="send-btn">
+                  <span>Enviar</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+              </form>
+            </div>
+
+            <!-- Panel derecho opcional de miembros en chats (desktop) -->
+            <aside id="members-panel" class="members-panel hidden"></aside>
+          </div>
+
+          <!-- Pantalla de Acceso Denegado -->
+          <div id="denied-screen" class="denied-wrapper hidden">
+            <div class="denied-card">
+              <div class="denied-ico-box">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9a2 2 0 1 1 4 0v2"/></svg>
+              </div>
+              <span class="denied-badge">Acceso Restringido TecNM</span>
+              <h2 id="denied-heading" class="denied-title">Acceso Denegado</h2>
+              <p id="denied-message" class="denied-desc"></p>
+              <div class="denied-info-box">
+                <div><strong>Cuenta verificada:</strong> 25070005@huetamo.tecnm.mx</div>
+                <div><strong>Campus autorizado:</strong> Instituto Tecnológico Superior de Huetamo (ITSH)</div>
+              </div>
+              <button class="btn-primary" style="width: 100%; border-radius: 99px; padding: 11px;" onclick="selectCampus('itsh')">
+                Volver a ITS Huetamo
+              </button>
+            </div>
+          </div>
+
+          <!-- PESTAÑA FLOTANTE DE CARRITO -->
+          <button id="floating-cart-btn" class="floating-cart-btn" onclick="openCart('cart')">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <div class="fc-text">
+              <span class="fc-label">Mi Carrito</span>
+              <span id="fc-total" class="fc-total">$0 MXN</span>
+            </div>
+            <span id="fc-count" class="fc-count">0</span>
+          </button>
+        </main>
+
+        <!-- PANEL DESLIZANTE DE CARRITO -->
+        <div id="cart-overlay" class="cart-overlay" onclick="if(event.target===this) closeCart()">
+          <div class="cart-drawer">
+            <div class="cart-header">
+              <h3>Carrito de Compras Compartidas</h3>
+              <button class="close-ico-btn" onclick="closeCart()" aria-label="Cerrar">✕</button>
+            </div>
+            <div class="cart-tabs">
+              <button id="ctab-cart" class="cart-tab-btn active" onclick="switchCartTab('cart')">En mi carrito (<span id="ctab-cart-num">0</span>)</button>
+              <button id="ctab-orders" class="cart-tab-btn" onclick="switchCartTab('orders')">Mis apartados (<span id="ctab-orders-num">0</span>)</button>
+            </div>
+            <div id="cart-body" class="cart-body"></div>
+            <div id="cart-footer" class="cart-footer"></div>
+          </div>
+        </div>
+
+        <!-- MODAL: PUBLICAR PRODUCTO -->
+        <div id="modal-product" class="modal-overlay" onclick="if(event.target===this) closeModal('modal-product')">
+          <div class="modal-box">
+            <div class="modal-header">
+              <h3>Publicar Producto o Compra Grupal</h3>
+              <button class="close-ico-btn" onclick="closeModal('modal-product')">✕</button>
+            </div>
+            <form class="modal-body" onsubmit="handleCreateProduct(event)">
+              <div class="form-group">
+                <label class="form-label">Nombre del producto o paquete</label>
+                <input id="prod-title" class="form-input" required placeholder="Ej. Brownies caseros / Pack de resistencias" />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Precio ($ MXN)</label>
+                  <input id="prod-price" class="form-input" type="number" min="1" required placeholder="35" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Categoría</label>
+                  <select id="prod-cat" class="form-select">
+                    <option value="Comida y Postres">Comida y Postres</option>
+                    <option value="Tecnología">Tecnología</option>
+                    <option value="Software">Software</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Vendedor / Organizador</label>
+                  <input id="prod-seller" class="form-input" value="Emilio Lara Corza" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Stock / Cupos totales</label>
+                  <input id="prod-stock" class="form-input" type="number" min="1" value="10" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Descripción y punto de entrega</label>
+                <input id="prod-desc" class="form-input" required placeholder="Ej. Entrega en cafetería del ITSH en receso." />
+              </div>
+              <button type="submit" class="btn-primary" style="width: 100%; margin-top: 4px;">Publicar en Compras Compartidas</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- MODAL: CREAR GRUPO DE ESTUDIO -->
+        <div id="modal-group" class="modal-overlay" onclick="if(event.target===this) closeModal('modal-group')">
+          <div class="modal-box">
+            <div class="modal-header">
+              <h3>Crear Nuevo Grupo de Estudio</h3>
+              <button class="close-ico-btn" onclick="closeModal('modal-group')">✕</button>
+            </div>
+            <form class="modal-body" onsubmit="handleCreateGroup(event)">
+              <div class="form-group">
+                <label class="form-label">Nombre de la materia o taller</label>
+                <input id="grp-title" class="form-input" required placeholder="Ej. Bases de Datos SQL" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Horario y lugar en el ITSH</label>
+                <input id="grp-schedule" class="form-input" required placeholder="Ej. Jueves 2:00 PM (Lab. Cómputo 2)" />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Coordinador</label>
+                  <input id="grp-coord" class="form-input" value="Emilio Lara Corza" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Cupo máximo</label>
+                  <input id="grp-max" class="form-input" type="number" min="2" max="40" value="12" required />
+                </div>
+              </div>
+              <button type="submit" class="btn-primary" style="width: 100%; margin-top: 4px;">Crear Grupo de Estudio</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- MODAL: DETALLE DE NOTICIA -->
+        <div id="modal-news" class="modal-overlay" onclick="if(event.target===this) closeModal('modal-news')">
+          <div class="modal-box">
+            <div class="modal-header">
+              <h3 id="news-modal-cat">Comunicado ITSH</h3>
+              <button class="close-ico-btn" onclick="closeModal('modal-news')">✕</button>
+            </div>
+            <div class="modal-body">
+              <h4 id="news-modal-title" style="font-size: 16px; font-weight: 800; color: var(--text-main);"></h4>
+              <div id="news-modal-time" style="font-size: 11.5px; color: var(--text-subtle); font-weight: 600;"></div>
+              <p id="news-modal-body" style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;"></p>
+              <button class="btn-primary" style="width: 100%; margin-top: 6px;" onclick="closeModal('modal-news')">Entendido</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODAL: MI AHORRO PERSONAL -->
+        <div id="modal-savings" class="modal-overlay" onclick="if(event.target===this) closeModal('modal-savings')">
+          <div class="modal-box">
+            <div class="modal-header">
+              <h3>Mi Ahorro Personal</h3>
+              <button class="close-ico-btn" onclick="closeModal('modal-savings')">✕</button>
+            </div>
+            <div class="modal-body">
+              <div class="savings-hero">
+                <div class="savings-hero-top">
+                  <span id="sav-current-display" class="savings-amount-big">$850 MXN</span>
+                  <span id="sav-pct-display" class="savings-pct-badge">43%</span>
+                </div>
+                <div id="sav-goal-display" class="savings-goal-label">Meta: Equipo y Semestre ITSH — $2,000 MXN</div>
+                <div class="progress-track">
+                  <div id="sav-progress-bar" class="progress-fill" style="width: 43%;"></div>
+                </div>
+              </div>
+
+              <div class="savings-subhead">Movimiento Rápido</div>
+              <div class="form-row">
+                <input id="sav-move-amount" class="form-input" type="number" min="1" placeholder="Monto ($ MXN)" />
+                <input id="sav-move-concept" class="form-input" type="text" placeholder="Ej. Ahorro de pasajes" />
+              </div>
+              <div class="quick-actions-row">
+                <button type="button" class="btn-primary" onclick="handleQuickSaving('add')">+ Agregar ahorro</button>
+                <button type="button" class="btn-danger-soft" style="justify-content:center;" onclick="handleQuickSaving('sub')">− Retirar</button>
+              </div>
+
+              <div class="savings-divider"></div>
+
+              <div class="savings-subhead">Editar Saldo y Meta</div>
+              <form onsubmit="handleSaveSavingsConfig(event)" style="display:flex; flex-direction:column; gap:10px;">
+                <div class="form-group">
+                  <label class="form-label">Nombre de tu meta</label>
+                  <input id="sav-edit-goal-name" class="form-input" required />
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Saldo actual ($ MXN)</label>
+                    <input id="sav-edit-balance" class="form-input" type="number" min="0" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Monto meta ($ MXN)</label>
+                    <input id="sav-edit-goal-target" class="form-input" type="number" min="1" required />
+                  </div>
+                </div>
+                <button type="submit" class="btn-outline" style="width:100%;">Guardar cambios</button>
+              </form>
+
+              <div class="savings-divider"></div>
+
+              <div class="savings-subhead">Historial Reciente</div>
+              <div id="sav-history-list" class="savings-history-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOAST -->
+        <div id="toast" class="toast-banner">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#24B39E" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+          <span id="toast-text">Listo</span>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           3. BARRA INFERIOR NATIVA MÓVIL
+           ==================================================================== -->
+      <nav class="mobile-nav">
+        <button id="mob-compras" class="mob-nav-btn active" onclick="selectSection('compras')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span>Compras</span>
+        </button>
+        <button id="mob-grupos" class="mob-nav-btn" onclick="selectSection('grupos')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          <span>Grupos</span>
+        </button>
+        <button id="mob-noticias" class="mob-nav-btn" onclick="selectSection('noticias')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Z"/></svg>
+          <span>Noticias</span>
+        </button>
+        <button id="mob-carreras" class="mob-nav-btn" onclick="selectSection('sistemas')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Carreras</span>
+        </button>
+      </nav>
+
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       ILUSTRACIONES SVG LIMPIAS PARA PRODUCTOS
+       ========================================================================== */
+    const productSVGs = {
+      cake: `<svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+        <path d="M8 24L34 12C37 15 39 19 40 24H8Z" fill="#FDE68A" stroke="#D97706" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="8" y="24" width="32" height="14" rx="2" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+        <path d="M8 31H40" stroke="#F59E0B" stroke-width="2.5"/>
+        <circle cx="26" cy="14" r="3.5" fill="#EF4444"/>
+      </svg>`,
+      usb: `<svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+        <rect x="14" y="18" width="20" height="22" rx="4" fill="#E6F7F4" stroke="#24B39E" stroke-width="2.2"/>
+        <rect x="18" y="8" width="12" height="10" rx="1.5" fill="#E2E8F0" stroke="#475569" stroke-width="2"/>
+        <line x1="21" y1="12" x2="21" y2="14" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+        <line x1="27" y1="12" x2="27" y2="14" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="24" cy="29" r="3" fill="#24B39E"/>
+      </svg>`,
+      charger: `<svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+        <rect x="11" y="14" width="20" height="22" rx="4" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.2"/>
+        <path d="M16 14V9M26 14V9" stroke="#475569" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M22 20L18 26H22L20 31L25 25H21L22 20Z" fill="#0284C7"/>
+        <path d="M31 28H35C37.2 28 39 26.2 39 24V18" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>`,
+      suite: `<svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+        <rect x="8" y="10" width="32" height="24" rx="4" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.2"/>
+        <path d="M18 20L14 22.5L18 25M30 20L34 22.5L30 25M26 18L22 27" stroke="#4F46E5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M18 38H30M24 34V38" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>`,
+      box: `<svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+        <path d="M24 8L38 15V33L24 40L10 33V15L24 8Z" fill="#E6F7F4" stroke="#24B39E" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M10 15L24 22L38 15M24 22V40" stroke="#24B39E" stroke-width="2.2" stroke-linejoin="round"/>
+      </svg>`
+    };
+
+    const STORAGE_KEY = 'edutec_gema_state_v2';
+
+    /* ==========================================================================
+       DATOS INICIALES POR DEFECTO
+       ========================================================================== */
+    function getDefaultState() {
+      return {
+        personalSavings: 850,
+        savingsGoalName: 'Equipo y Semestre ITSH',
+        savingsGoalTarget: 2000,
+        savingsHistory: [
+          { id: 'sh-1', type: 'add', amount: 150, concept: 'Ahorro en pasajes y comida', date: 'Hace 2 días' },
+          { id: 'sh-2', type: 'add', amount: 120, concept: 'Compra compartida: Suite Software', date: 'Hace 4 días' },
+          { id: 'sh-3', type: 'add', amount: 580, concept: 'Saldo inicial del semestre', date: 'Inicio de mes' }
+        ],
+        cart: [],
+        orders: [],
+        marketOffers: [
+          {
+            id: 'offer-pastel',
+            svgKey: 'cake',
+            category: 'Comida y Postres',
+            title: 'Rebanadas de Pastel de Tres Leches y Pay de Zarzamora',
+            seller: 'Moisés de Jesús Iniestra Vargas',
+            role: 'GEMA++',
+            price: 25,
+            priceText: '$25 MXN c/u',
+            priceNote: '2 x $45 MXN',
+            savingsPerUnit: 15,
+            desc: 'Entrega en cafetería y salones del ITSH en receso. Recién hechos para apoyar gastos escolares.',
+            mode: 'remaining',
+            remaining: 6,
+            total: 15,
+            btnText: 'Agregar al Carrito',
+            fav: false
+          },
+          {
+            id: 'offer-usb',
+            svgKey: 'usb',
+            category: 'Tecnología',
+            title: 'Lote Mayorista: Memorias USB Kingston 64GB 3.2 + Adaptador Tipo C',
+            seller: 'Gerardo Pablo Lucas',
+            role: 'GEMA++',
+            price: 90,
+            priceText: '$90 MXN',
+            priceNote: 'Ahorro de $75',
+            savingsPerUnit: 75,
+            desc: 'Compra grupal directa de distribuidor con adaptador OTG incluido para celular y laptop.',
+            mode: 'progress',
+            current: 7,
+            total: 10,
+            unit: 'alumnos',
+            btnText: 'Unirme al Lote',
+            fav: false
+          },
+          {
+            id: 'offer-cargador',
+            svgKey: 'charger',
+            category: 'Tecnología',
+            title: 'Cargador de Laptop Universal GaN 65W USB-C / Multimarca',
+            seller: 'Alejandro Romero Cánovas',
+            role: 'GEMA++',
+            price: 220,
+            priceText: '$220 MXN',
+            priceNote: 'Venta o préstamo urgente en lab',
+            savingsPerUnit: 130,
+            desc: 'Compatible con HP, Dell, Lenovo y Asus. Probado en laboratorio de Sistemas.',
+            mode: 'remaining',
+            remaining: 2,
+            total: 4,
+            btnText: 'Agregar al Carrito',
+            fav: false
+          },
+          {
+            id: 'offer-suite',
+            svgKey: 'suite',
+            category: 'Software',
+            title: 'Suscripción Compartida: Canva Pro + JetBrains + GitHub Copilot',
+            seller: 'Emilio Lara Corza',
+            role: 'GEMA++',
+            price: 30,
+            priceText: '$30 MXN / mes',
+            priceNote: 'Ahorro $150/mes',
+            savingsPerUnit: 150,
+            desc: 'Licencias educativas compartidas para estudiantes del ITSH con correo institucional.',
+            mode: 'progress',
+            current: 3,
+            total: 5,
+            unit: 'lugares',
+            btnText: 'Unirme al Lote',
+            fav: false
+          }
+        ],
+        studyGroups: [
+          {
+            id: 'grp-calculo',
+            emoji: '📘',
+            title: 'Cálculo Vectorial',
+            coord: 'Coord. Alejandro Romero Cánovas',
+            schedule: 'Martes y Jueves 4:00 PM (Edificio B)',
+            members: 6,
+            max: 10,
+            joined: false,
+            isNew: false,
+            messages: [
+              { id: 'm-cv-1', author: 'Alejandro Romero Cánovas', initials: 'AR', avBg: '#E6F7F4', avColor: '#0F766E', role: 'GEMA++ DEV', roleClass: 'role-gema', time: 'Hoy, 9:10 a.m.', text: '¡Bienvenidos al grupo de Cálculo Vectorial! Hoy repasamos derivadas parciales e integrales dobles en el Edificio B.', own: false, reactions: { like: 2, heart: 1 }, myReactions: {} },
+              { id: 'm-cv-2', author: 'Valeria Mendoza', initials: 'VM', avBg: '#FCE7F3', avColor: '#BE185D', role: 'ESTUDIANTE', roleClass: 'role-estudiante', time: 'Hoy, 9:22 a.m.', text: 'Llevo el problemario de la unidad 3 resuelto hasta el ejercicio 8 para comparar resultados.', own: false, reactions: { like: 1, heart: 0 }, myReactions: {} }
+            ]
+          },
+          {
+            id: 'grp-java',
+            emoji: '☕',
+            title: 'Estructuras de Datos en Java',
+            coord: 'Coord. Gerardo Pablo Lucas',
+            schedule: 'Miércoles 3:00 PM (Lab. Sistemas)',
+            members: 8,
+            max: 12,
+            joined: false,
+            isNew: false,
+            messages: [
+              { id: 'm-jv-1', author: 'Gerardo Pablo Lucas', initials: 'GP', avBg: '#E6F7F4', avColor: '#0F766E', role: 'GEMA++ DEV', roleClass: 'role-gema', time: 'Hoy, 10:05 a.m.', text: 'Chicos, traigan instalado NetBeans o IntelliJ. Vamos a programar listas doblemente enlazadas y árboles binarios.', own: false, reactions: { like: 3, heart: 1 }, myReactions: {} }
+            ]
+          },
+          {
+            id: 'grp-termo',
+            emoji: '⚙️',
+            title: 'Termodinámica y Mecánica',
+            coord: 'Coord. Diego Hernández',
+            schedule: 'Lunes 5:00 PM (Aula 14)',
+            members: 5,
+            max: 12,
+            joined: false,
+            isNew: false,
+            messages: [
+              { id: 'm-tm-1', author: 'Diego Hernández', initials: 'DH', avBg: '#E0F2FE', avColor: '#0284C7', role: 'ESTUDIANTE', roleClass: 'role-estudiante', time: 'Ayer, 6:15 p.m.', text: 'Ya subí las tablas de vapor saturado para los ejercicios de la primera ley de la termodinámica.', own: false, reactions: { like: 2, heart: 0 }, myReactions: {} }
+            ]
+          },
+          {
+            id: 'grp-pitch',
+            emoji: '🚀',
+            title: 'Cultura Empresarial · Taller Pitch',
+            coord: 'Coord. Moisés Iniestra & Emilio Lara',
+            schedule: 'Viernes 1:00 PM (Sala de Juntas)',
+            members: 9,
+            max: 12,
+            joined: false,
+            isNew: false,
+            messages: [
+              { id: 'm-pt-1', author: 'Moisés de Jesús Iniestra', initials: 'MI', avBg: '#E6F7F4', avColor: '#0F766E', role: 'GEMA++ DEV', roleClass: 'role-gema', time: 'Hoy, 11:00 a.m.', text: '¡Prepárense para ensayar el pitch de 3 minutos! Revisaremos propuesta de valor, FODA y demo de EduTec.', own: false, reactions: { like: 4, heart: 2 }, myReactions: {} }
+            ]
+          }
+        ],
+        careerChats: {
+          anuncios: {
+            title: 'Anuncios Docentes',
+            subtitle: 'Comunicados oficiales de profesores y jefaturas del ITSH',
+            online: '12 docentes',
+            readOnly: true,
+            members: [
+              { name: 'Ing. Esbeyde Mora Sánchez', role: 'Docente', initials: 'EM', bg: '#E0F2FE', color: '#0284C7' },
+              { name: 'Ing. Carlos Mendoza', role: 'Docente', initials: 'CM', bg: '#FEF0E6', color: '#C96A2B' },
+              { name: 'Mtra. Sofía Ramírez', role: 'Docente', initials: 'SR', bg: '#F3E8FF', color: '#7E22CE' }
+            ],
+            messages: [
+              { id: 'an-1', author: 'Ing. Esbeyde Mora Sánchez', initials: 'EM', avBg: '#E0F2FE', avColor: '#0284C7', role: 'DOCENTE', roleClass: 'role-docente', time: 'Hoy, 9:30 a.m.', text: 'Estimados equipos de Cultura Empresarial: recuerden incluir en su entrega final las capturas de pantalla de su plataforma en escritorio y vista celular.', own: false, reactions: { like: 8, heart: 3 }, myReactions: {} },
+              { id: 'an-2', author: 'Ing. Carlos Mendoza', initials: 'CM', avBg: '#FEF0E6', avColor: '#C96A2B', role: 'DOCENTE', roleClass: 'role-docente', time: 'Ayer, 4:10 p.m.', text: 'Se les recuerda a los estudiantes de 4to y 6to semestre realizar su evaluación docente en el portal del ITSH antes del viernes.', own: false, reactions: { like: 5, heart: 0 }, myReactions: {} },
+              { id: 'an-3', author: 'Mtra. Sofía Ramírez', initials: 'SR', avBg: '#F3E8FF', avColor: '#7E22CE', role: 'DOCENTE', roleClass: 'role-docente', time: 'Ayer, 11:00 a.m.', text: 'La convocatoria de proyectos para la Cumbre Nacional de Desarrollo Tecnológico (InnovaTecNM) cierra la próxima semana.', own: false, reactions: { like: 6, heart: 2 }, myReactions: {} }
+            ]
+          },
+          sistemas: {
+            title: '# ing-sistemas-comp',
+            subtitle: 'Ingeniería en Sistemas Computacionales • ITSH',
+            online: '42 en línea',
+            readOnly: false,
+            members: [
+              { name: 'Ing. Esbeyde Mora Sánchez', role: 'Docente', initials: 'EM', bg: '#E0F2FE', color: '#0284C7' },
+              { name: 'Emilio Lara Corza', role: 'GEMA++ DEV', initials: 'EL', bg: '#E6F7F4', color: '#0F766E' },
+              { name: 'Alejandro Romero Cánovas', role: 'GEMA++ DEV', initials: 'AR', bg: '#E6F7F4', color: '#0F766E' },
+              { name: 'Gerardo Pablo Lucas', role: 'GEMA++ DEV', initials: 'GP', bg: '#E6F7F4', color: '#0F766E' },
+              { name: 'Moisés de Jesús Iniestra', role: 'GEMA++ DEV', initials: 'MI', bg: '#E6F7F4', color: '#0F766E' },
+              { name: 'Valeria Mendoza', role: 'Estudiante', initials: 'VM', bg: '#FCE7F3', color: '#BE185D' }
+            ],
+            messages: [
+              { id: 's-1', author: 'Ing. Esbeyde Mora Sánchez', initials: 'EM', avBg: '#E0F2FE', avColor: '#0284C7', role: 'DOCENTE', roleClass: 'role-docente', time: 'Hoy, 10:10 a.m.', text: 'Excelente trabajo equipo GEMA++. El diseño minimalista de EduTec y el módulo de compras compartidas se ven muy profesionales.', own: false, reactions: { like: 5, heart: 4 }, myReactions: {} },
+              { id: 's-2', author: 'Moisés de Jesús Iniestra', initials: 'MI', avBg: '#E6F7F4', avColor: '#0F766E', role: 'GEMA++ DEV', roleClass: 'role-gema', time: 'Hoy, 10:18 a.m.', text: '¡Muchas gracias maestra! Ya quedó activo también el carrito de compras y los canales dinámicos de grupos de estudio.', own: false, reactions: { like: 3, heart: 1 }, myReactions: {} },
+              { id: 's-3', author: 'Alejandro Romero Cánovas', initials: 'AR', avBg: '#E6F7F4', avColor: '#0F766E', role: 'GEMA++ DEV', roleClass: 'role-gema', time: 'Hoy, 10:25 a.m.', text: 'Si alguien necesita repasar Cálculo Vectorial, ya abrimos el grupo en la pestaña de Grupos de Estudio.', own: false, reactions: { like: 2, heart: 0 }, myReactions: {} }
+            ]
+          },
+          industrial: {
+            title: '# ing-industrial',
+            subtitle: 'Ingeniería Industrial • ITSH',
+            online: '31 en línea',
+            readOnly: false,
+            members: [
+              { name: 'Ing. Roberto Salgado', role: 'Docente', initials: 'RS', bg: '#E0F2FE', color: '#0284C7' },
+              { name: 'Karla Patricia Ruiz', role: 'Estudiante', initials: 'KR', bg: '#FEF0E6', color: '#C96A2B' },
+              { name: 'Diego Hernández', role: 'Estudiante', initials: 'DH', bg: '#E6F7F4', color: '#0F766E' }
+            ],
+            messages: [
+              { id: 'i-1', author: 'Ing. Roberto Salgado', initials: 'RS', avBg: '#E0F2FE', avColor: '#0284C7', role: 'DOCENTE', roleClass: 'role-docente', time: 'Hoy, 8:45 a.m.', text: 'Jóvenes, para la práctica de estudio de tiempos traigan su cronómetro y formato impreso al laboratorio.', own: false, reactions: { like: 4, heart: 0 }, myReactions: {} },
+              { id: 'i-2', author: 'Karla Patricia Ruiz', initials: 'KR', avBg: '#FEF0E6', avColor: '#C96A2B', role: 'ESTUDIANTE', roleClass: 'role-estudiante', time: 'Hoy, 9:02 a.m.', text: 'Enterado profe. ¿Alguien lleva copias extra del formato de hoja de observaciones?', own: false, reactions: { like: 1, heart: 0 }, myReactions: {} }
+            ]
+          },
+          gestion: {
+            title: '# ing-gestion-empresarial',
+            subtitle: 'Ingeniería en Gestión Empresarial • ITSH',
+            online: '28 en línea',
+            readOnly: false,
+            members: [
+              { name: 'Mtra. Laura Pineda', role: 'Docente', initials: 'LP', bg: '#E0F2FE', color: '#0284C7' },
+              { name: 'Sofía Morales', role: 'Estudiante', initials: 'SM', bg: '#FCE7F3', color: '#BE185D' },
+              { name: 'Luis Ángel Torres', role: 'Estudiante', initials: 'LT', bg: '#E6F7F4', color: '#0F766E' }
+            ],
+            messages: [
+              { id: 'g-1', author: 'Mtra. Laura Pineda', initials: 'LP', avBg: '#E0F2FE', avColor: '#0284C7', role: 'DOCENTE', roleClass: 'role-docente', time: 'Hoy, 9:15 a.m.', text: 'Recuerden incluir el análisis de punto de equilibrio y la estrategia de canales en su plan de mercadotecnia.', own: false, reactions: { like: 3, heart: 1 }, myReactions: {} },
+              { id: 'g-2', author: 'Sofía Morales', initials: 'SM', avBg: '#FCE7F3', avColor: '#BE185D', role: 'ESTUDIANTE', roleClass: 'role-estudiante', time: 'Hoy, 9:28 a.m.', text: '¡Gracias maestra! Ya estamos cerrando la proyección financiera a 12 meses.', own: false, reactions: { like: 2, heart: 0 }, myReactions: {} }
+            ]
+          },
+          agronomia: {
+            title: '# ing-agronomia',
+            subtitle: 'Ingeniería en Agronomía • ITSH',
+            online: '24 en línea',
+            readOnly: false,
+            members: [
+              { name: 'Ing. Héctor Viveros', role: 'Docente', initials: 'HV', bg: '#E0F2FE', color: '#0284C7' },
+              { name: 'Carlos Eduardo Peña', role: 'Estudiante', initials: 'CP', bg: '#E8FAF0', color: '#1E8E5A' },
+              { name: 'Mariana Gómez', role: 'Estudiante', initials: 'MG', bg: '#FEF0E6', color: '#C96A2B' }
+            ],
+            messages: [
+              { id: 'a-1', author: 'Ing. Héctor Viveros', initials: 'HV', avBg: '#E0F2FE', avColor: '#0284C7', role: 'DOCENTE', roleClass: 'role-docente', time: 'Hoy, 8:00 a.m.', text: 'Hoy a las 11:00 a.m. realizaremos la práctica de calibración de riego por goteo en el invernadero.', own: false, reactions: { like: 3, heart: 0 }, myReactions: {} },
+              { id: 'a-2', author: 'Carlos Eduardo Peña', initials: 'CP', avBg: '#E8FAF0', avColor: '#1E8E5A', role: 'ESTUDIANTE', roleClass: 'role-estudiante', time: 'Hoy, 8:14 a.m.', text: 'Listo ingeniero, ya tenemos las bitácoras y el medidor de caudal preparados.', own: false, reactions: { like: 1, heart: 0 }, myReactions: {} }
+            ]
+          },
+          contaduria: {
+            title: '# lic-contaduria',
+            subtitle: 'Licenciatura en Contaduría • ITSH',
+            online: '19 en línea',
+            readOnly: false,
+            members: [
+              { name: 'C.P. Rosa María Díaz', role: 'Docente', initials: 'RD', bg: '#E0F2FE', color: '#0284C7' },
+              { name: 'Fernanda Ortiz', role: 'Estudiante', initials: 'FO', bg: '#F3E8FF', color: '#7E22CE' },
+              { name: 'Javier Castillo', role: 'Estudiante', initials: 'JC', bg: '#E6F7F4', color: '#0F766E' }
+            ],
+            messages: [
+              { id: 'c-1', author: 'C.P. Rosa María Díaz', initials: 'RD', avBg: '#E0F2FE', avColor: '#0284C7', role: 'DOCENTE', roleClass: 'role-docente', time: 'Hoy, 9:00 a.m.', text: 'Buenos días. Hoy revisaremos el cierre de estados financieros y los casos prácticos fiscales.', own: false, reactions: { like: 2, heart: 1 }, myReactions: {} },
+              { id: 'c-2', author: 'Fernanda Ortiz', initials: 'FO', avBg: '#F3E8FF', avColor: '#7E22CE', role: 'ESTUDIANTE', roleClass: 'role-estudiante', time: 'Hoy, 9:12 a.m.', text: 'Maestra, ¿el balance general lo entregamos en Excel con fórmulas vinculadas?', own: false, reactions: { like: 1, heart: 0 }, myReactions: {} }
+            ]
+          }
+        }
+      };
+    }
+
+    const newsItems = [
+      {
+        id: 'n-1', category: 'Becas', label: 'BECAS 2026',
+        title: 'Convocatoria Abierta: Beca Jóvenes Escribiendo el Futuro y Apoyo a Foráneos',
+        summary: 'El registro en SUBES cierra este viernes a las 23:59 hrs. Verifica que tu ficha escolar esté activada.',
+        fullText: 'El Departamento de Servicios Escolares del Instituto Tecnológico Superior de Huetamo informa a toda la comunidad estudiantil que la plataforma SUBES ya se encuentra habilitada para el registro de la Beca Jóvenes Escribiendo el Futuro 2026. Los estudiantes foráneos podrán adjuntar su comprobante de domicilio actualizado para solicitar el apoyo complementario de transporte y alimentación.',
+        time: 'Hoy, 10:15 a.m.', bg: '#E0F2FE', color: '#0284C7',
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/></svg>`
+      },
+      {
+        id: 'n-2', category: 'Académico', label: 'EVENTOS ACADÉMICOS',
+        title: 'Semana Nacional de Ciencia e Ingeniería ITSH 2026',
+        summary: 'Talleres de ciberseguridad, manufactura esbelta y feria de emprendimiento estudiantil.',
+        fullText: 'Del 14 al 18 de este mes se llevará a cabo la Semana Nacional de Ciencia e Ingeniería en las instalaciones del ITSH. Habrá conferencias magistrales, hackathon estudiantil, exposición de proyectos de Cultura Empresarial y talleres prácticos. La asistencia completa otorga 1 crédito complementario oficial.',
+        time: 'Ayer, 4:30 p.m.', bg: '#E6F7F4', color: '#0F766E',
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`
+      },
+      {
+        id: 'n-3', category: 'Académico', label: 'SERVICIOS ESCOLARES',
+        title: 'Calendario de Reinscripciones y Carga de Materias Próximo Semestre',
+        summary: 'Consulta tu horario de atención por número de control en el portal institucional.',
+        fullText: 'Se publica el calendario oficial de reinscripciones para todas las carreras del ITSH. Antes de seleccionar tus materias, asegúrate de no tener adeudos en biblioteca o laboratorios y de haber concluido la evaluación docente en tiempo y forma.',
+        time: 'Hace 2 días, 12:20 p.m.', bg: '#ECFDF5', color: '#10B981',
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`
+      },
+      {
+        id: 'n-4', category: 'Deportes', label: 'ACTIVIDAD DEPORTIVA',
+        title: 'Torneo Relámpago Inter-Carreras de Fútbol 7 y Voleibol',
+        summary: 'Inscribe al equipo de tu carrera antes del jueves en la coordinación extraescolar.',
+        fullText: 'Convocamos a todos los estudiantes del ITS Huetamo a formar sus equipos representativos por carrera para el Torneo Relámpago de Fútbol 7 (ramas varonil y femenil) y Voleibol mixto. Los encuentros se realizarán en las canchas del campus a partir de las 4:00 p.m.',
+        time: 'Hace 3 días, 9:50 a.m.', bg: '#FEF0E6', color: '#D97736',
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>`
+      }
+    ];
+
+    /* ==========================================================================
+       ESTADO EN MEMORIA + LOCALSTORAGE SEGURO
+       ========================================================================== */
+    let state = loadState();
+    let activeCampus = 'itsh';
+    let activeSection = 'compras';
+    let activeMarketFilter = 'Todos';
+    let activeNewsTab = 'Todos';
+    let activeCartTab = 'cart';
+    let toastTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return Object.assign(getDefaultState(), parsed);
+        }
+      } catch (e) { /* Modo privado / iframe sin storage */ }
+      return getDefaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { /* Ignorar si storage está bloqueado */ }
+    }
+
+    function resetDemo() {
+      state = getDefaultState();
+      saveState();
+      activeCampus = 'itsh';
+      activeSection = 'compras';
+      activeMarketFilter = 'Todos';
+      renderAllUI();
+      showToast('Demo restablecida a valores iniciales');
+    }
+
+    /* ==========================================================================
+       NAVEGACIÓN DE CAMPUS Y SECCIONES
+       ========================================================================== */
+    function selectCampus(campusId) {
+      activeCampus = campusId;
+      closeDrawer();
+      closeCart();
+
+      ['itsh', 'itm', 'itlac'].forEach(id => {
+        document.getElementById('btn-campus-' + id).classList.remove('active', 'locked-active');
+      });
+
+      const cols = document.getElementById('stage-columns');
+      const denied = document.getElementById('denied-screen');
+      const floatCart = document.getElementById('floating-cart-btn');
+
+      if (campusId === 'itsh') {
+        document.getElementById('btn-campus-itsh').classList.add('active');
+        cols.classList.remove('hidden');
+        denied.classList.add('hidden');
+        floatCart.classList.toggle('hidden', activeSection !== 'compras');
+        renderSection(activeSection);
+      } else {
+        document.getElementById('btn-campus-' + campusId).classList.add('locked-active');
+        cols.classList.add('hidden');
+        denied.classList.remove('hidden');
+        floatCart.classList.add('hidden');
+
+        const heading = document.getElementById('denied-heading');
+        const msg = document.getElementById('denied-message');
+        const campusName = campusId === 'itm' ? 'IT Morelia' : 'IT Lázaro Cárdenas';
+        heading.textContent = `Acceso Denegado — ${campusName}`;
+        msg.innerHTML = `Tu cuenta institucional <strong>25070005@huetamo.tecnm.mx</strong> pertenece exclusivamente al <strong>Instituto Tecnológico Superior de Huetamo</strong>. Los canales de ${campusName} son privados para su comunidad.`;
+      }
+    }
+
+    function selectSection(sectionId) {
+      activeSection = sectionId;
+      closeDrawer();
+      closeCart();
+
+      // Si es un grupo de estudio recién unido, quitar badge "Nuevo" al abrirlo
+      if (sectionId.startsWith('group:')) {
+        const gId = sectionId.replace('group:', '');
+        const grp = state.studyGroups.find(g => g.id === gId);
+        if (grp && grp.isNew) {
+          grp.isNew = false;
+          saveState();
+          renderSidebarGroups();
+        }
+      }
+
+      if (activeCampus !== 'itsh') {
+        selectCampus('itsh');
+      } else {
+        renderSection(sectionId);
+      }
+      updateMobileNav(sectionId);
+    }
+
+    function updateMobileNav(sectionId) {
+      document.getElementById('mob-compras').classList.toggle('active', sectionId === 'compras');
+      document.getElementById('mob-grupos').classList.toggle('active', sectionId === 'grupos' || sectionId.startsWith('group:'));
+      document.getElementById('mob-noticias').classList.toggle('active', sectionId === 'noticias' || sectionId === 'anuncios');
+      const isCareer = ['sistemas', 'industrial', 'gestion', 'agronomia', 'contaduria'].includes(sectionId);
+      document.getElementById('mob-carreras').classList.toggle('active', isCareer);
+    }
+
+    function renderAllUI() {
+      document.getElementById('global-savings').textContent = `$${state.personalSavings.toLocaleString('es-MX')} MXN`;
+      document.getElementById('badge-offers-count').textContent = state.marketOffers.length;
+      document.getElementById('badge-groups-count').textContent = state.studyGroups.length;
+      renderSidebarGroups();
+      updateCartBadges();
+      renderSection(activeSection);
+    }
+
+    /* ==========================================================================
+       SIDEBAR DINÁMICO: MIS GRUPOS DE ESTUDIO
+       ========================================================================== */
+    function renderSidebarGroups() {
+      const container = document.getElementById('sidebar-my-groups');
+      const joinedGroups = state.studyGroups.filter(g => g.joined);
+
+      if (joinedGroups.length === 0) {
+        container.innerHTML = `<div class="empty-groups-note">Aún no te unes a ningún grupo</div>`;
+        return;
+      }
+
+      container.innerHTML = joinedGroups.map(g => {
+        const secId = `group:${g.id}`;
+        const isActive = activeSection === secId;
+        return `
+          <button id="nav-${secId}" class="nav-item ${isActive ? 'active' : ''}" onclick="selectSection('${secId}')">
+            <div class="nav-item-left">
+              <span class="nav-icon">${g.emoji || '📘'}</span>
+              <span>${escapeHtml(g.title)}</span>
+            </div>
+            ${g.isNew ? '<span class="side-badge new-pulse">Nuevo</span>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    /* ==========================================================================
+       RENDERIZADOR PRINCIPAL DE VISTAS
+       ========================================================================== */
+    function renderSection(sectionId) {
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      const activeBtn = document.getElementById('nav-' + sectionId);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      const container = document.getElementById('stage-body');
+      const composer = document.getElementById('chat-composer');
+      const chatInput = document.getElementById('chat-input');
+      const membersPanel = document.getElementById('members-panel');
+      const floatCart = document.getElementById('floating-cart-btn');
+
+      // Mostrar el carrito flotante ÚNICAMENTE en Compras Compartidas
+      floatCart.classList.toggle('hidden', activeCampus !== 'itsh' || sectionId !== 'compras');
+
+      if (sectionId === 'compras') {
+        composer.classList.add('hidden');
+        membersPanel.classList.add('hidden');
+        renderMarketView(container);
+        return;
+      }
+
+      if (sectionId === 'grupos') {
+        composer.classList.add('hidden');
+        membersPanel.classList.add('hidden');
+        renderStudyGroupsView(container);
+        return;
+      }
+
+      if (sectionId === 'noticias') {
+        composer.classList.add('hidden');
+        membersPanel.classList.add('hidden');
+        renderNewsView(container);
+        return;
+      }
+
+      // Chat de Grupo de Estudio unido
+      if (sectionId.startsWith('group:')) {
+        const gId = sectionId.replace('group:', '');
+        const grp = state.studyGroups.find(g => g.id === gId && g.joined);
+        if (!grp) {
+          selectSection('grupos');
+          return;
+        }
+        composer.classList.remove('hidden');
+        chatInput.placeholder = `Escribir en ${grp.title} como Emilio Lara Corza...`;
+        membersPanel.classList.remove('hidden');
+        renderGroupChatView(container, grp);
+        renderMembersPanel([
+          { name: 'Emilio Lara Corza', role: 'GEMA++ DEV', initials: 'EL', bg: '#E6F7F4', color: '#0F766E' },
+          { name: grp.coord.replace('Coord. ', ''), role: 'Coordinador', initials: getInitials(grp.coord.replace('Coord. ', '')), bg: '#E0F2FE', color: '#0284C7' },
+          { name: `${grp.members - 2 > 0 ? grp.members - 2 : 1} compañeros más`, role: 'En el grupo', initials: `+${Math.max(1, grp.members - 2)}`, bg: '#F1F5F9', color: '#64748B' }
+        ]);
+        return;
+      }
+
+      // Chat de Carrera o Anuncios Docentes
+      const channel = state.careerChats[sectionId];
+      if (channel) {
+        if (channel.readOnly) {
+          composer.classList.add('hidden');
+        } else {
+          composer.classList.remove('hidden');
+          chatInput.placeholder = `Escribir en ${channel.title} como Emilio Lara Corza...`;
+        }
+        membersPanel.classList.remove('hidden');
+        renderCareerChatView(container, channel, sectionId);
+        renderMembersPanel(channel.members || []);
+      }
+    }
+
+    function renderMembersPanel(members) {
+      const panel = document.getElementById('members-panel');
+      panel.innerHTML = `
+        <div class="members-title">Conectados (${members.length})</div>
+        ${members.map(m => `
+          <div class="member-row">
+            <div class="member-av" style="background: ${m.bg}; color: ${m.color};">${m.initials}</div>
+            <div style="min-width: 0;">
+              <span class="member-name">${escapeHtml(m.name)}</span>
+              <span class="member-role">${escapeHtml(m.role)}</span>
+            </div>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    /* ==========================================================================
+       VISTA 1: COMPRAS COMPARTIDAS + CARRITO FLOTANTE
+       ========================================================================== */
+    function renderMarketView(container) {
+      const filters = ['Todos', 'Comida y Postres', 'Tecnología', 'Software', 'Favoritos'];
+      const filtered = state.marketOffers.filter(o => {
+        if (activeMarketFilter === 'Todos') return true;
+        if (activeMarketFilter === 'Favoritos') return o.fav;
+        return o.category === activeMarketFilter;
+      });
+
+      const cardsHtml = filtered.length === 0
+        ? `<div style="grid-column: 1/-1; text-align:center; padding: 36px; color: var(--text-subtle); background:#FFF; border-radius:16px; border:1px solid var(--card-border);">No hay productos en esta categoría todavía.</div>`
+        : filtered.map(item => {
+            let labelLeft = '', labelRight = '', pct = 0;
+            if (item.mode === 'remaining') {
+              const sold = Math.max(0, item.total - item.remaining);
+              pct = Math.min(100, Math.round((sold / item.total) * 100));
+              labelLeft = 'Disponibilidad';
+              labelRight = `Quedan ${item.remaining} de ${item.total}`;
+            } else {
+              pct = Math.min(100, Math.round((item.current / item.total) * 100));
+              labelLeft = 'Progreso grupal';
+              labelRight = `${item.current}/${item.total} ${item.unit || 'cupos'}`;
+            }
+
+            const inCart = state.cart.find(c => c.id === item.id);
+            const svg = productSVGs[item.svgKey] || productSVGs.box;
+
+            return `
+              <article class="product-card">
+                <div class="product-top">
+                  <div class="product-thumb">${svg}</div>
+                  <div class="product-info">
+                    <div class="product-title-row">
+                      <h3 class="product-title">${escapeHtml(item.title)}</h3>
+                      <button class="fav-btn ${item.fav ? 'active' : ''}" onclick="toggleFav('${item.id}')" aria-label="Favorito">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="${item.fav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                      </button>
+                    </div>
+                    <div class="seller-row">
+                      <span class="seller-name">${escapeHtml(item.seller)}</span>
+                      <span class="gema-tag">${escapeHtml(item.role)}</span>
+                    </div>
+                    <div class="product-price-row">
+                      <span class="product-price">${escapeHtml(item.priceText)}</span>
+                      <span class="product-price-note">${escapeHtml(item.priceNote)}</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="product-desc">${escapeHtml(item.desc)}</p>
+                <div class="progress-wrap">
+                  <div class="progress-labels"><span>${labelLeft}</span><span>${labelRight}</span></div>
+                  <div class="progress-track"><div class="progress-fill" style="width: ${pct}%;"></div></div>
+                </div>
+                <button class="${inCart ? 'btn-outline' : 'btn-primary'}" style="width:100%; border-radius:99px;" onclick="addToCart('${item.id}')">
+                  ${inCart ? `✓ En tu carrito (${inCart.qty}) • Agregar otro` : item.btnText}
+                </button>
+              </article>
+            `;
+          }).join('');
+
+      container.innerHTML = `
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">Compras Compartidas</h1>
+            <p class="view-subtitle">Mercado estudiantil y compras grupales verificadas del ITS Huetamo</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn-primary" onclick="openModal('modal-product')">+ Publicar Producto</button>
+          </div>
+        </div>
+
+        <div class="mint-banner">
+          <div class="mint-banner-left">
+            <div class="mint-banner-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </div>
+            <div>
+              <div class="mint-banner-title">Economía Colaborativa ITSH</div>
+              <div class="mint-banner-desc">Agrega productos a tu carrito flotante y confirma tu apartado para recoger en campus.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-chips">
+          ${filters.map(f => `<button class="chip-btn ${activeMarketFilter === f ? 'active' : ''}" onclick="setMarketFilter('${f}')">${f}</button>`).join('')}
+        </div>
+
+        <div class="market-grid">${cardsHtml}</div>
+      `;
+    }
+
+    function setMarketFilter(f) {
+      activeMarketFilter = f;
+      renderMarketView(document.getElementById('stage-body'));
+    }
+
+    function toggleFav(id) {
+      const item = state.marketOffers.find(o => o.id === id);
+      if (!item) return;
+      item.fav = !item.fav;
+      saveState();
+      renderMarketView(document.getElementById('stage-body'));
+    }
+
+    function handleCreateProduct(e) {
+      e.preventDefault();
+      const title = document.getElementById('prod-title').value.trim();
+      const price = parseInt(document.getElementById('prod-price').value, 10) || 20;
+      const category = document.getElementById('prod-cat').value;
+      const seller = document.getElementById('prod-seller').value.trim();
+      const stock = parseInt(document.getElementById('prod-stock').value, 10) || 5;
+      const desc = document.getElementById('prod-desc').value.trim();
+
+      const svgKey = category === 'Comida y Postres' ? 'cake' : (category === 'Software' ? 'suite' : 'box');
+      state.marketOffers.unshift({
+        id: 'offer-' + Date.now(),
+        svgKey,
+        category,
+        title,
+        seller,
+        role: 'ESTUDIANTE',
+        price,
+        priceText: `$${price} MXN`,
+        priceNote: 'Entrega en ITSH',
+        savingsPerUnit: Math.round(price * 0.25),
+        desc,
+        mode: 'remaining',
+        remaining: stock,
+        total: stock,
+        btnText: 'Agregar al Carrito',
+        fav: false
+      });
+
+      saveState();
+      closeModal('modal-product');
+      e.target.reset();
+      document.getElementById('prod-seller').value = 'Emilio Lara Corza';
+      document.getElementById('badge-offers-count').textContent = state.marketOffers.length;
+      renderMarketView(document.getElementById('stage-body'));
+      showToast('Producto publicado en Compras Compartidas');
+    }
+
+    /* --- LÓGICA DEL CARRITO FLOTANTE --- */
+    function addToCart(offerId) {
+      const offer = state.marketOffers.find(o => o.id === offerId);
+      if (!offer) return;
+
+      const existing = state.cart.find(c => c.id === offerId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          id: offer.id,
+          title: offer.title,
+          seller: offer.seller,
+          price: offer.price,
+          savingsPerUnit: offer.savingsPerUnit || 15,
+          qty: 1
+        });
+      }
+
+      saveState();
+      updateCartBadges();
+      renderMarketView(document.getElementById('stage-body'));
+      showToast(`Agregado al carrito: ${offer.title.slice(0, 32)}...`);
+    }
+
+    function updateCartBadges() {
+      const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = state.cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+      document.getElementById('fc-count').textContent = totalItems;
+      document.getElementById('fc-total').textContent = `$${totalPrice.toLocaleString('es-MX')} MXN`;
+
+      const hBadge = document.getElementById('header-cart-badge');
+      hBadge.textContent = totalItems;
+      hBadge.classList.toggle('hidden', totalItems === 0);
+
+      document.getElementById('ctab-cart-num').textContent = totalItems;
+      document.getElementById('ctab-orders-num').textContent = state.orders.length;
+    }
+
+    function openCart(tab) {
+      activeCartTab = tab || 'cart';
+      document.getElementById('cart-overlay').classList.add('open');
+      renderCartDrawer();
+    }
+
+    function closeCart() {
+      document.getElementById('cart-overlay').classList.remove('open');
+    }
+
+    function switchCartTab(tab) {
+      activeCartTab = tab;
+      renderCartDrawer();
+    }
+
+    function renderCartDrawer() {
+      document.getElementById('ctab-cart').classList.toggle('active', activeCartTab === 'cart');
+      document.getElementById('ctab-orders').classList.toggle('active', activeCartTab === 'orders');
+
+      const body = document.getElementById('cart-body');
+      const footer = document.getElementById('cart-footer');
+
+      if (activeCartTab === 'cart') {
+        if (state.cart.length === 0) {
+          body.innerHTML = `<div style="text-align:center; padding:40px 16px; color:var(--text-subtle);">Tu carrito está vacío. Agrega productos o lotes desde Compras Compartidas.</div>`;
+          footer.innerHTML = '';
+          return;
+        }
+
+        const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+        const savings = state.cart.reduce((s, i) => s + i.savingsPerUnit * i.qty, 0);
+
+        body.innerHTML = state.cart.map(item => `
+          <div class="cart-item">
+            <div class="cart-item-top">
+              <div>
+                <div class="cart-item-title">${escapeHtml(item.title)}</div>
+                <div class="cart-item-seller">${escapeHtml(item.seller)}</div>
+              </div>
+              <button class="msg-delete-btn" onclick="removeFromCart('${item.id}')" title="Quitar">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+              </button>
+            </div>
+            <div class="cart-item-bottom">
+              <div class="qty-control">
+                <button class="qty-btn" onclick="changeCartQty('${item.id}', -1)">−</button>
+                <span style="font-size:12.5px; font-weight:800; min-width:18px; text-align:center;">${item.qty}</span>
+                <button class="qty-btn" onclick="changeCartQty('${item.id}', 1)">+</button>
+              </div>
+              <strong style="color: var(--accent); font-size: 14px;">$${(item.price * item.qty).toLocaleString('es-MX')} MXN</strong>
+            </div>
+          </div>
+        `).join('');
+
+        footer.innerHTML = `
+          <div class="cart-summary-row"><span>Sumará a Mi Ahorro Personal:</span><span style="color: var(--emerald);">+$${savings.toLocaleString('es-MX')} MXN</span></div>
+          <div class="cart-summary-row total"><span>Total a apartar:</span><span>$${subtotal.toLocaleString('es-MX')} MXN</span></div>
+          <button class="btn-primary" style="width:100%; border-radius:99px; padding:11px;" onclick="confirmCheckout()">Confirmar Apartado</button>
+        `;
+      } else {
+        footer.innerHTML = '';
+        if (state.orders.length === 0) {
+          body.innerHTML = `<div style="text-align:center; padding:40px 16px; color:var(--text-subtle);">Aún no tienes apartados confirmados.</div>`;
+          return;
+        }
+        body.innerHTML = state.orders.map(ord => `
+          <div class="order-card">
+            <div class="order-folio">Folio ${ord.folio} • Confirmado</div>
+            <div class="order-meta"><strong>Artículos:</strong> ${escapeHtml(ord.itemsSummary)}</div>
+            <div class="order-meta"><strong>Total:</strong> $${ord.total.toLocaleString('es-MX')} MXN • <strong>Ahorro:</strong> $${ord.savings} MXN</div>
+            <div class="order-meta"><strong>Entrega:</strong> Cafetería / Edificio A (ITSH) • ${escapeHtml(ord.date)}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function changeCartQty(id, delta) {
+      const item = state.cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        state.cart = state.cart.filter(c => c.id !== id);
+      }
+      saveState();
+      updateCartBadges();
+      renderCartDrawer();
+      if (activeSection === 'compras') renderMarketView(document.getElementById('stage-body'));
+    }
+
+    function removeFromCart(id) {
+      state.cart = state.cart.filter(c => c.id !== id);
+      saveState();
+      updateCartBadges();
+      renderCartDrawer();
+      if (activeSection === 'compras') renderMarketView(document.getElementById('stage-body'));
+      showToast('Artículo eliminado del carrito');
+    }
+
+    function confirmCheckout() {
+      if (state.cart.length === 0) return;
+      const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const savings = state.cart.reduce((s, i) => s + i.savingsPerUnit * i.qty, 0);
+      const summary = state.cart.map(i => `${i.qty}x ${i.title.slice(0, 24)}`).join(', ');
+      const folio = `#EDU-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      // Actualizar stock/progreso en ofertas
+      state.cart.forEach(c => {
+        const offer = state.marketOffers.find(o => o.id === c.id);
+        if (offer) {
+          if (offer.mode === 'remaining') offer.remaining = Math.max(0, offer.remaining - c.qty);
+          if (offer.mode === 'progress') offer.current = Math.min(offer.total, offer.current + c.qty);
+        }
+      });
+
+      state.personalSavings += savings;
+      if (!state.savingsHistory) state.savingsHistory = [];
+      state.savingsHistory.unshift({
+        id: 'sh-' + Date.now(),
+        type: 'add',
+        amount: savings,
+        concept: `Apartado ${folio} (Compras Compartidas)`,
+        date: getCurrentTimeStr()
+      });
+      state.orders.unshift({
+        folio,
+        itemsSummary: summary,
+        total,
+        savings,
+        date: getCurrentTimeStr()
+      });
+      state.cart = [];
+
+      saveState();
+      document.getElementById('global-savings').textContent = `$${state.personalSavings.toLocaleString('es-MX')} MXN`;
+      updateCartBadges();
+      activeCartTab = 'orders';
+      renderCartDrawer();
+      if (activeSection === 'compras') renderMarketView(document.getElementById('stage-body'));
+      showToast(`Apartado ${folio} confirmado (+$${savings} a Mi Ahorro Personal)`);
+    }
+
+    /* ==========================================================================
+       MÓDULO INTERACTIVO: MI AHORRO PERSONAL
+       ========================================================================== */
+    function openSavingsModal() {
+      renderSavingsModal();
+      openModal('modal-savings');
+    }
+
+    function renderSavingsModal() {
+      const target = Math.max(1, state.savingsGoalTarget || 2000);
+      const pct = Math.min(100, Math.round((state.personalSavings / target) * 100));
+
+      document.getElementById('sav-current-display').textContent = `$${state.personalSavings.toLocaleString('es-MX')} MXN`;
+      document.getElementById('sav-pct-display').textContent = `${pct}%`;
+      document.getElementById('sav-goal-display').textContent = `Meta: ${state.savingsGoalName} — $${target.toLocaleString('es-MX')} MXN`;
+      document.getElementById('sav-progress-bar').style.width = `${pct}%`;
+
+      document.getElementById('sav-edit-goal-name').value = state.savingsGoalName;
+      document.getElementById('sav-edit-balance').value = state.personalSavings;
+      document.getElementById('sav-edit-goal-target').value = target;
+
+      const listEl = document.getElementById('sav-history-list');
+      const history = state.savingsHistory || [];
+      if (history.length === 0) {
+        listEl.innerHTML = `<div style="text-align:center; padding:12px; color:var(--text-subtle); font-size:12px;">Sin movimientos registrados aún.</div>`;
+      } else {
+        listEl.innerHTML = history.slice(0, 12).map(h => `
+          <div class="history-item">
+            <div>
+              <span class="history-concept">${escapeHtml(h.concept)}</span>
+              <span class="history-date">${escapeHtml(h.date)}</span>
+            </div>
+            <span class="history-amount ${h.type}">${h.type === 'add' ? '+' : '−'}$${h.amount.toLocaleString('es-MX')}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function handleQuickSaving(type) {
+      const amountInput = document.getElementById('sav-move-amount');
+      const conceptInput = document.getElementById('sav-move-concept');
+      const amount = parseInt(amountInput.value, 10);
+
+      if (!amount || amount <= 0) {
+        showToast('Ingresa un monto válido mayor a 0');
+        return;
+      }
+
+      const concept = conceptInput.value.trim() || (type === 'add' ? 'Ahorro manual' : 'Retiro de ahorro');
+      if (type === 'add') {
+        state.personalSavings += amount;
+      } else {
+        state.personalSavings = Math.max(0, state.personalSavings - amount);
+      }
+
+      if (!state.savingsHistory) state.savingsHistory = [];
+      state.savingsHistory.unshift({
+        id: 'sh-' + Date.now(),
+        type,
+        amount,
+        concept,
+        date: getCurrentTimeStr()
+      });
+
+      amountInput.value = '';
+      conceptInput.value = '';
+      saveState();
+      document.getElementById('global-savings').textContent = `$${state.personalSavings.toLocaleString('es-MX')} MXN`;
+      renderSavingsModal();
+      showToast(type === 'add' ? `+$${amount} MXN agregados a tu ahorro` : `−$${amount} MXN retirados de tu ahorro`);
+    }
+
+    function handleSaveSavingsConfig(e) {
+      e.preventDefault();
+      const newName = document.getElementById('sav-edit-goal-name').value.trim() || 'Meta Personal ITSH';
+      const newBalance = Math.max(0, parseInt(document.getElementById('sav-edit-balance').value, 10) || 0);
+      const newTarget = Math.max(1, parseInt(document.getElementById('sav-edit-goal-target').value, 10) || 2000);
+
+      if (newBalance !== state.personalSavings) {
+        const diff = newBalance - state.personalSavings;
+        if (!state.savingsHistory) state.savingsHistory = [];
+        state.savingsHistory.unshift({
+          id: 'sh-' + Date.now(),
+          type: diff >= 0 ? 'add' : 'sub',
+          amount: Math.abs(diff),
+          concept: 'Ajuste manual de saldo',
+          date: getCurrentTimeStr()
+        });
+      }
+
+      state.savingsGoalName = newName;
+      state.personalSavings = newBalance;
+      state.savingsGoalTarget = newTarget;
+      saveState();
+      document.getElementById('global-savings').textContent = `$${state.personalSavings.toLocaleString('es-MX')} MXN`;
+      renderSavingsModal();
+      showToast('Mi Ahorro Personal actualizado');
+    }
+
+    /* ==========================================================================
+       VISTA 2: GRUPOS DE ESTUDIO -> CREACIÓN DINÁMICA DE CANALES
+       ========================================================================== */
+    function renderStudyGroupsView(container) {
+      const cardsHtml = state.studyGroups.map(g => `
+        <article class="study-card">
+          <div>
+            <div class="study-top">
+              <h3 class="study-title">${g.emoji || '📘'} ${escapeHtml(g.title)}</h3>
+              ${g.joined ? `<span class="check-circle" title="Unido"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>` : ''}
+            </div>
+            <div class="study-coord">${escapeHtml(g.coord)}</div>
+            <div class="study-schedule">🕒 ${escapeHtml(g.schedule)}</div>
+            <div class="study-meta-row">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#24B39E" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              <span>${g.members} / ${g.max} alumnos</span>
+            </div>
+          </div>
+          <div class="study-actions">
+            ${g.joined ? `
+              <button class="btn-primary" style="flex:1;" onclick="selectSection('group:${g.id}')">Abrir Chat del Grupo</button>
+              <button class="btn-danger-soft" onclick="leaveStudyGroup('${g.id}')">Salir</button>
+            ` : `
+              <button class="btn-primary" style="width:100%;" onclick="joinStudyGroup('${g.id}')">Unirme al Grupo de Estudio</button>
+            `}
+          </div>
+        </article>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">Grupos de Estudio</h1>
+            <p class="view-subtitle">Al unirte a un grupo se crea automáticamente su canal de chat en tu menú lateral</p>
+          </div>
+          <button class="btn-primary" onclick="openModal('modal-group')">+ Crear Grupo</button>
+        </div>
+        <div class="study-grid">${cardsHtml}</div>
+      `;
+    }
+
+    function joinStudyGroup(id) {
+      const grp = state.studyGroups.find(g => g.id === id);
+      if (!grp || grp.joined) return;
+      grp.joined = true;
+      grp.isNew = true;
+      if (grp.members < grp.max) grp.members += 1;
+      saveState();
+      renderSidebarGroups();
+      renderStudyGroupsView(document.getElementById('stage-body'));
+      showToast(`Te uniste a ${grp.title}. Nuevo canal agregado en el menú.`);
+    }
+
+    function leaveStudyGroup(id) {
+      const grp = state.studyGroups.find(g => g.id === id);
+      if (!grp || !grp.joined) return;
+      grp.joined = false;
+      grp.isNew = false;
+      grp.members = Math.max(1, grp.members - 1);
+      saveState();
+      renderSidebarGroups();
+      if (activeSection === `group:${id}`) {
+        selectSection('grupos');
+      } else {
+        renderStudyGroupsView(document.getElementById('stage-body'));
+      }
+      showToast(`Saliste de ${grp.title}. Canal eliminado del menú.`);
+    }
+
+    function handleCreateGroup(e) {
+      e.preventDefault();
+      const title = document.getElementById('grp-title').value.trim();
+      const schedule = document.getElementById('grp-schedule').value.trim();
+      const coord = document.getElementById('grp-coord').value.trim();
+      const max = parseInt(document.getElementById('grp-max').value, 10) || 12;
+
+      const newGrp = {
+        id: 'grp-' + Date.now(),
+        emoji: '📗',
+        title,
+        coord: coord.startsWith('Coord.') ? coord : `Coord. ${coord}`,
+        schedule,
+        members: 1,
+        max,
+        joined: true,
+        isNew: true,
+        messages: [
+          {
+            id: 'm-' + Date.now(),
+            author: 'Emilio Lara Corza',
+            initials: 'EL',
+            avBg: '#E6F7F4',
+            avColor: '#0F766E',
+            role: 'GEMA++ DEV',
+            roleClass: 'role-gema',
+            time: getCurrentTimeStr(),
+            text: `¡Grupo "${title}" creado! Nos vemos: ${schedule}.`,
+            own: true,
+            reactions: { like: 0, heart: 0 },
+            myReactions: {}
+          }
+        ]
+      };
+
+      state.studyGroups.unshift(newGrp);
+      saveState();
+      closeModal('modal-group');
+      e.target.reset();
+      document.getElementById('grp-coord').value = 'Emilio Lara Corza';
+      document.getElementById('badge-groups-count').textContent = state.studyGroups.length;
+      renderSidebarGroups();
+      renderStudyGroupsView(document.getElementById('stage-body'));
+      showToast(`Grupo "${title}" creado y agregado a tu menú.`);
+    }
+
+    /* ==========================================================================
+       VISTA 3: TABLERO DE NOTICIAS (SOLO LECTURA + MODAL DETALLE)
+       ========================================================================== */
+    function renderNewsView(container) {
+      const tabs = ['Todos', 'Becas', 'Académico', 'Deportes'];
+      const filtered = activeNewsTab === 'Todos' ? newsItems : newsItems.filter(n => n.category === activeNewsTab);
+
+      container.innerHTML = `
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">Tablero de Noticias — ITSH</h1>
+            <p class="view-subtitle">Haz clic en cualquier aviso para leer el comunicado institucional completo</p>
+          </div>
+        </div>
+        <div class="news-tabs">
+          ${tabs.map(t => `<button class="news-tab ${activeNewsTab === t ? 'active' : ''}" onclick="setNewsTab('${t}')">${t}</button>`).join('')}
+        </div>
+        <div class="news-list">
+          ${filtered.map(n => `
+            <article class="news-card" onclick="openNewsDetail('${n.id}')">
+              <div class="news-ico-box" style="background: ${n.bg}; color: ${n.color};">${n.icon}</div>
+              <div class="news-content">
+                <div class="news-top-row">
+                  <span class="news-cat">${n.label}</span>
+                  <span class="readonly-pill">Solo Lectura</span>
+                </div>
+                <h3 class="news-title">${n.title}</h3>
+                <p class="news-desc">${n.summary}</p>
+                <div class="news-time">🕒 ${n.time}</div>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+        <div class="readonly-footer">Tablero oficial de solo lectura para avisos institucionales del ITSH</div>
+      `;
+    }
+
+    function setNewsTab(tab) {
+      activeNewsTab = tab;
+      renderNewsView(document.getElementById('stage-body'));
+    }
+
+    function openNewsDetail(id) {
+      const n = newsItems.find(item => item.id === id);
+      if (!n) return;
+      document.getElementById('news-modal-cat').textContent = n.label;
+      document.getElementById('news-modal-title').textContent = n.title;
+      document.getElementById('news-modal-time').textContent = `Publicado: ${n.time} • Instituto Tecnológico Superior de Huetamo`;
+      document.getElementById('news-modal-body').textContent = n.fullText;
+      openModal('modal-news');
+    }
+
+    /* ==========================================================================
+       VISTA 4: CHATS INTERACTIVOS (ENVIAR, BORRAR Y REACCIONAR)
+       ========================================================================== */
+    function renderCareerChatView(container, channel, channelId) {
+      container.innerHTML = `
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">${escapeHtml(channel.title)}</h1>
+            <p class="view-subtitle">${escapeHtml(channel.subtitle)}</p>
+          </div>
+          <span class="online-pill"><span class="online-pill-dot"></span>${escapeHtml(channel.online)}</span>
+        </div>
+        <div class="chat-list">${renderMessagesHtml(channel.messages, 'career', channelId)}</div>
+        ${channel.readOnly ? '<div class="readonly-footer">Este canal es de solo lectura para mantener los avisos docentes organizados</div>' : ''}
+      `;
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function renderGroupChatView(container, grp) {
+      container.innerHTML = `
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">${grp.emoji || '📘'} ${escapeHtml(grp.title)}</h1>
+            <p class="view-subtitle">${escapeHtml(grp.coord)} • ${escapeHtml(grp.schedule)}</p>
+          </div>
+          <div class="header-actions">
+            <span class="online-pill"><span class="online-pill-dot"></span>${grp.members} alumnos</span>
+            <button class="btn-danger-soft" onclick="leaveStudyGroup('${grp.id}')">Salir del grupo</button>
+          </div>
+        </div>
+        <div class="chat-list">${renderMessagesHtml(grp.messages, 'group', grp.id)}</div>
+      `;
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function renderMessagesHtml(messages, scope, targetId) {
+      if (!messages || messages.length === 0) {
+        return `<div style="text-align:center; padding:32px; color:var(--text-subtle);">Aún no hay mensajes aquí. ¡Escribe el primero!</div>`;
+      }
+      return messages.map(m => `
+        <div id="msg-${m.id}" class="msg-card ${m.own ? 'own-msg' : ''}">
+          <div class="msg-avatar" style="background: ${m.avBg}; color: ${m.avColor};">${m.initials}</div>
+          <div class="msg-body">
+            <div class="msg-meta">
+              <div class="msg-meta-left">
+                <span class="msg-author">${escapeHtml(m.author)}</span>
+                <span class="role-pill ${m.roleClass}">${escapeHtml(m.role)}</span>
+                <span class="msg-time">${escapeHtml(m.time)}</span>
+              </div>
+              ${m.own ? `
+                <button class="msg-delete-btn" onclick="deleteMessage('${scope}', '${targetId}', '${m.id}')" title="Borrar mensaje" aria-label="Borrar mensaje">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                </button>
+              ` : ''}
+            </div>
+            <div class="msg-text">${escapeHtml(m.text)}</div>
+            <div class="msg-reactions">
+              <button class="react-btn ${m.myReactions && m.myReactions.like ? 'active' : ''}" onclick="toggleReaction('${scope}', '${targetId}', '${m.id}', 'like')">
+                👍 <span>${(m.reactions && m.reactions.like) || 0}</span>
+              </button>
+              <button class="react-btn ${m.myReactions && m.myReactions.heart ? 'active' : ''}" onclick="toggleReaction('${scope}', '${targetId}', '${m.id}', 'heart')">
+                ❤️ <span>${(m.reactions && m.reactions.heart) || 0}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleSendMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const newMsg = {
+        id: 'm-' + Date.now(),
+        author: 'Emilio Lara Corza',
+        initials: 'EL',
+        avBg: '#E6F7F4',
+        avColor: '#0F766E',
+        role: 'GEMA++ DEV',
+        roleClass: 'role-gema',
+        time: getCurrentTimeStr(),
+        text,
+        own: true,
+        reactions: { like: 0, heart: 0 },
+        myReactions: {}
+      };
+
+      if (activeSection.startsWith('group:')) {
+        const gId = activeSection.replace('group:', '');
+        const grp = state.studyGroups.find(g => g.id === gId);
+        if (!grp) return;
+        grp.messages.push(newMsg);
+        saveState();
+        input.value = '';
+        renderGroupChatView(document.getElementById('stage-body'), grp);
+      } else {
+        const ch = state.careerChats[activeSection];
+        if (!ch || ch.readOnly) return;
+        ch.messages.push(newMsg);
+        saveState();
+        input.value = '';
+        renderCareerChatView(document.getElementById('stage-body'), ch, activeSection);
+      }
+      showToast('Mensaje enviado');
+    }
+
+    function deleteMessage(scope, targetId, msgId) {
+      const el = document.getElementById('msg-' + msgId);
+      if (el) el.classList.add('removing');
+
+      setTimeout(() => {
+        if (scope === 'group') {
+          const grp = state.studyGroups.find(g => g.id === targetId);
+          if (grp) {
+            grp.messages = grp.messages.filter(m => m.id !== msgId);
+            saveState();
+            renderGroupChatView(document.getElementById('stage-body'), grp);
+          }
+        } else {
+          const ch = state.careerChats[targetId];
+          if (ch) {
+            ch.messages = ch.messages.filter(m => m.id !== msgId);
+            saveState();
+            renderCareerChatView(document.getElementById('stage-body'), ch, targetId);
+          }
+        }
+        showToast('Mensaje eliminado');
+      }, 180);
+    }
+
+    function toggleReaction(scope, targetId, msgId, type) {
+      let list = null;
+      if (scope === 'group') {
+        const grp = state.studyGroups.find(g => g.id === targetId);
+        if (grp) list = grp.messages;
+      } else {
+        const ch = state.careerChats[targetId];
+        if (ch) list = ch.messages;
+      }
+      if (!list) return;
+      const msg = list.find(m => m.id === msgId);
+      if (!msg) return;
+      if (!msg.reactions) msg.reactions = { like: 0, heart: 0 };
+      if (!msg.myReactions) msg.myReactions = {};
+
+      if (msg.myReactions[type]) {
+        msg.myReactions[type] = false;
+        msg.reactions[type] = Math.max(0, (msg.reactions[type] || 1) - 1);
+      } else {
+        msg.myReactions[type] = true;
+        msg.reactions[type] = (msg.reactions[type] || 0) + 1;
+      }
+
+      saveState();
+      renderSection(activeSection);
+    }
+
+    /* ==========================================================================
+       UTILIDADES Y CONTROLES DE INTERFAZ
+       ========================================================================== */
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function togglePhoneMode() {
+      document.body.classList.toggle('phone-mode');
+      const isPhone = document.body.classList.contains('phone-mode');
+      document.getElementById('sim-btn-label').textContent = isPhone ? 'Vista Escritorio' : 'Simular Vista Celular';
+      closeDrawer();
+    }
+
+    function toggleDrawer() {
+      document.getElementById('sidebar-left').classList.toggle('open');
+      document.getElementById('drawer-backdrop').classList.toggle('open');
+    }
+
+    function closeDrawer() {
+      document.getElementById('sidebar-left').classList.remove('open');
+      document.getElementById('drawer-backdrop').classList.remove('open');
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = text;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    function getCurrentTimeStr() {
+      const now = new Date();
+      return now.toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit', hour12: true });
+    }
+
+    function getInitials(name) {
+      return name.split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'ET';
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    window.onload = function () {
+      renderAllUI();
+    };
+  </script>
+</body>
+</html>
