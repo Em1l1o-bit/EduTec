@@ -218,33 +218,6 @@
       margin-left: 2px;
     }
 
-    .savings-pill strong {
-      color: #0D4F45;
-      font-weight: 800;
-    }
-
-    .sim-btn {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      color: var(--text-main);
-      padding: 6px 12px;
-      border-radius: 99px;
-      font-size: 11.8px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      white-space: nowrap;
-    }
-
-    .sim-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-
     .topbar-right {
       display: flex;
       align-items: center;
@@ -1885,7 +1858,8 @@
 
     @media (max-width: 820px) {
       .hamburger-btn { display: flex; }
-      .savings-pill, .brand-tag, .user-meta { display: none; }
+      .brand-tag, .user-meta, .savings-label-text { display: none; }
+      .savings-pill { padding: 4px 9px; font-size: 11px; gap: 4px; }
       .user-pill { padding: 3px; }
       .topbar { padding: 0 12px; }
       .sidebar-left {
@@ -1905,9 +1879,10 @@
 
     body.phone-mode .members-panel { display: none !important; }
     body.phone-mode .hamburger-btn { display: flex; }
-    body.phone-mode .savings-pill,
     body.phone-mode .brand-tag,
-    body.phone-mode .user-meta { display: none; }
+    body.phone-mode .user-meta,
+    body.phone-mode .savings-label-text { display: none; }
+    body.phone-mode .savings-pill { padding: 4px 9px; font-size: 11px; gap: 4px; }
     body.phone-mode .user-pill { padding: 3px; }
     body.phone-mode .topbar { padding: 0 12px; }
     body.phone-mode .sidebar-left {
@@ -2467,6 +2442,67 @@
       .info-grid { grid-template-columns: 1fr; }
     }
     body.phone-mode .info-grid { grid-template-columns: 1fr; }
+
+    /* Tarjeta de pedido y respuestas rápidas en chats directos con vendedores */
+    .chat-order-card {
+      margin-top: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft-border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-width: 350px;
+    }
+    .chat-order-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #0F766E;
+    }
+    .chat-order-line {
+      font-size: 11.6px;
+      color: #1E5A53;
+    }
+
+    .quick-reply-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 6px;
+    }
+    .quick-reply-btn {
+      border: 1px solid var(--accent-soft-border);
+      background: #FFFFFF;
+      color: #0F766E;
+      padding: 6px 11px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .quick-reply-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .dm-side-avatar {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 9px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -2503,15 +2539,10 @@
         <div class="topbar-center">
           <button class="savings-pill" onclick="openSavingsModal()" title="Editar Mi Ahorro Personal">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
-            <span>Mi Ahorro Personal: <strong id="global-savings">$850 MXN</strong></span>
+            <span><span class="savings-label-text">Mi Ahorro Personal: </span><strong id="global-savings">$850 MXN</strong></span>
             <span class="savings-edit-ico">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
             </span>
-          </button>
-
-          <button class="sim-btn" onclick="togglePhoneMode()">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-            <span id="sim-btn-label">Simular Vista Celular</span>
           </button>
         </div>
 
@@ -2646,6 +2677,17 @@
                 <button id="nav-contaduria" class="nav-item" onclick="selectSection('contaduria')">
                   <div class="nav-item-left"><span class="nav-icon">#</span><span>lic-contaduria</span></div>
                 </button>
+              </div>
+            </div>
+
+            <!-- SECCIÓN DINÁMICA: CHATS DIRECTOS (VENDEDORES Y ESTUDIANTES) -->
+            <div>
+              <div class="side-section-label">
+                <span>CHATS</span>
+                <span id="badge-dms-count" class="side-badge hidden">0</span>
+              </div>
+              <div id="sidebar-direct-chats" class="nav-list">
+                <div class="empty-groups-note">Sin chats directos aún</div>
               </div>
             </div>
           </div>
@@ -3245,6 +3287,7 @@
         ],
         cart: [],
         orders: [],
+        directChats: [],
         marketOffers: [
           {
             id: 'offer-pastel',
@@ -3534,7 +3577,9 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          return Object.assign(getDefaultState(), parsed);
+          const merged = Object.assign(getDefaultState(), parsed);
+          if (!Array.isArray(merged.directChats)) merged.directChats = [];
+          return merged;
         }
       } catch (e) { /* Modo privado / iframe sin storage */ }
       return getDefaultState();
@@ -3608,6 +3653,17 @@
         }
       }
 
+      // Si es un chat directo recién creado, quitar badge "Nuevo" al abrirlo
+      if (sectionId.startsWith('dm:')) {
+        const dmId = sectionId.replace('dm:', '');
+        const dm = state.directChats.find(d => d.id === dmId);
+        if (dm && dm.isNew) {
+          dm.isNew = false;
+          saveState();
+          renderSidebarDirectChats();
+        }
+      }
+
       if (activeCampus !== 'itsh') {
         selectCampus('itsh');
       } else {
@@ -3620,8 +3676,8 @@
       document.getElementById('mob-compras').classList.toggle('active', sectionId === 'compras');
       document.getElementById('mob-grupos').classList.toggle('active', sectionId === 'grupos' || sectionId.startsWith('group:'));
       document.getElementById('mob-noticias').classList.toggle('active', sectionId === 'noticias' || sectionId === 'anuncios');
-      const isCareer = ['sistemas', 'industrial', 'gestion', 'agronomia', 'contaduria'].includes(sectionId);
-      document.getElementById('mob-carreras').classList.toggle('active', isCareer);
+      const isCareerOrDm = ['sistemas', 'industrial', 'gestion', 'agronomia', 'contaduria'].includes(sectionId) || sectionId.startsWith('dm:');
+      document.getElementById('mob-carreras').classList.toggle('active', isCareerOrDm);
     }
 
     function renderAllUI() {
@@ -3629,13 +3685,44 @@
       document.getElementById('badge-offers-count').textContent = state.marketOffers.length;
       document.getElementById('badge-groups-count').textContent = state.studyGroups.length;
       renderSidebarGroups();
+      renderSidebarDirectChats();
       updateCartBadges();
       renderSection(activeSection);
     }
 
     /* ==========================================================================
-       SIDEBAR DINÁMICO: MIS GRUPOS DE ESTUDIO
+       SIDEBAR DINÁMICO: MIS GRUPOS DE ESTUDIO Y CHATS DIRECTOS
        ========================================================================== */
+    function renderSidebarDirectChats() {
+      const container = document.getElementById('sidebar-direct-chats');
+      const badge = document.getElementById('badge-dms-count');
+      const dms = state.directChats || [];
+
+      if (badge) {
+        badge.textContent = dms.length;
+        badge.classList.toggle('hidden', dms.length === 0);
+      }
+
+      if (dms.length === 0) {
+        container.innerHTML = `<div class="empty-groups-note">Sin chats directos aún</div>`;
+        return;
+      }
+
+      container.innerHTML = dms.map(dm => {
+        const secId = `dm:${dm.id}`;
+        const isActive = activeSection === secId;
+        return `
+          <button id="nav-${secId}" class="nav-item ${isActive ? 'active' : ''}" onclick="selectSection('${secId}')">
+            <div class="nav-item-left">
+              <span class="dm-side-avatar" style="background:${dm.avBg}; color:${dm.avColor};">${dm.isSellerChat ? '🛍️' : dm.initials}</span>
+              <span>${escapeHtml(dm.personName)}</span>
+            </div>
+            ${dm.isNew ? '<span class="side-badge new-pulse">Nuevo</span>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
     function renderSidebarGroups() {
       const container = document.getElementById('sidebar-my-groups');
       const joinedGroups = state.studyGroups.filter(g => g.joined);
@@ -3714,6 +3801,25 @@
           { name: 'Emilio Lara Corza', role: 'GEMA++ DEV', initials: 'EL', bg: '#E6F7F4', color: '#0F766E' },
           { name: grp.coord.replace('Coord. ', ''), role: 'Coordinador', initials: getInitials(grp.coord.replace('Coord. ', '')), bg: '#E0F2FE', color: '#0284C7' },
           { name: `${grp.members - 2 > 0 ? grp.members - 2 : 1} compañeros más`, role: 'En el grupo', initials: `+${Math.max(1, grp.members - 2)}`, bg: '#F1F5F9', color: '#64748B' }
+        ]);
+        return;
+      }
+
+      // Chat Directo (Vendedor o Estudiante/Docente)
+      if (sectionId.startsWith('dm:')) {
+        const dmId = sectionId.replace('dm:', '');
+        const dm = (state.directChats || []).find(d => d.id === dmId);
+        if (!dm) {
+          selectSection('compras');
+          return;
+        }
+        composer.classList.remove('hidden');
+        chatInput.placeholder = `Escribir a ${dm.personName}...`;
+        membersPanel.classList.remove('hidden');
+        renderDirectChatView(container, dm);
+        renderMembersPanel([
+          { name: 'Emilio Lara Corza', role: 'Tú • GEMA++ DEV', initials: 'EL', bg: '#E6F7F4', color: '#0F766E' },
+          { name: dm.personName, role: dm.isSellerChat ? 'Vendedor • ' + dm.role : dm.role, initials: dm.initials, bg: dm.avBg, color: dm.avColor }
         ]);
         return;
       }
@@ -4004,6 +4110,11 @@
             <div class="order-meta"><strong>Artículos:</strong> ${escapeHtml(ord.itemsSummary)}</div>
             <div class="order-meta"><strong>Total:</strong> $${ord.total.toLocaleString('es-MX')} MXN • <strong>Pago:</strong> ${escapeHtml(ord.paymentMethod || 'Efectivo contra entrega')}</div>
             <div class="order-meta"><strong>Ahorro generado:</strong> $${ord.savings} MXN • <strong>Entrega:</strong> ITSH (${escapeHtml(ord.date)})</div>
+            ${ord.sellerChatId ? `
+              <button type="button" class="btn-outline" style="margin-top:6px; padding:6px 10px; font-size:11.5px; width:100%;" onclick="closeCart(); selectSection('dm:${ord.sellerChatId}')">
+                💬 Ir al chat con ${escapeHtml(ord.primarySeller || 'el vendedor')}
+              </button>
+            ` : ''}
           </div>
         `).join('');
       }
@@ -4097,12 +4208,20 @@
       const summary = state.cart.map(i => `${i.qty}x ${i.title.slice(0, 24)}`).join(', ');
       const folio = `#EDU-2026-${Math.floor(1000 + Math.random() * 9000)}`;
 
+      // Agrupar artículos por vendedor para crear el chat de coordinación de entrega
+      const sellerGroups = {};
       state.cart.forEach(c => {
         const offer = state.marketOffers.find(o => o.id === c.id);
         if (offer) {
           if (offer.mode === 'remaining') offer.remaining = Math.max(0, offer.remaining - c.qty);
           if (offer.mode === 'progress') offer.current = Math.min(offer.total, offer.current + c.qty);
         }
+        const chatSeller = (c.seller === 'Emilio Lara Corza') ? 'Soporte Licencias GEMA++' : c.seller;
+        if (!sellerGroups[chatSeller]) {
+          sellerGroups[chatSeller] = { items: [], subtotal: 0 };
+        }
+        sellerGroups[chatSeller].items.push(`${c.qty}x ${c.title}`);
+        sellerGroups[chatSeller].subtotal += c.price * c.qty;
       });
 
       if (!state.savingsHistory) state.savingsHistory = [];
@@ -4129,63 +4248,47 @@
         });
       }
 
+      // Crear o actualizar el chat directo con cada vendedor de la compra
+      const sellerNames = Object.keys(sellerGroups);
+      let firstSellerDm = null;
+      sellerNames.forEach(sellerName => {
+        const grp = sellerGroups[sellerName];
+        const dm = ensureDirectChatForSeller(sellerName, {
+          folio,
+          itemsText: grp.items.join(', '),
+          subtotal: grp.subtotal,
+          paymentMethod: paymentLabel
+        });
+        if (!firstSellerDm) firstSellerDm = dm;
+      });
+
       state.orders.unshift({
         folio,
         itemsSummary: summary,
         total,
         savings,
         paymentMethod: paymentLabel,
-        date: getCurrentTimeStr()
+        date: getCurrentTimeStr(),
+        sellerChatId: firstSellerDm ? firstSellerDm.id : null,
+        primarySeller: firstSellerDm ? firstSellerDm.personName : null
       });
       state.cart = [];
 
       saveState();
       closeModal('modal-checkout-pay');
+      closeCart();
       document.getElementById('global-savings').textContent = `$${state.personalSavings.toLocaleString('es-MX')} MXN`;
       updateCartBadges();
-      activeCartTab = 'orders';
-      renderCartDrawer();
-      if (activeSection === 'compras') renderMarketView(document.getElementById('stage-body'));
-      showToast(selectedPaymentMethod === 'savings'
-        ? `Pago realizado con Mi Ahorro Personal (${folio})`
-        : `Apartado en efectivo confirmado (${folio})`);
-    }
+      renderSidebarDirectChats();
 
-    /* ==========================================================================
-       MÓDULO INTERACTIVO: MI AHORRO PERSONAL
-       ========================================================================== */
-    function openSavingsModal() {
-      renderSavingsModal();
-      openModal('modal-savings');
-    }
-
-    function renderSavingsModal() {
-      const target = Math.max(1, state.savingsGoalTarget || 2000);
-      const pct = Math.min(100, Math.round((state.personalSavings / target) * 100));
-
-      document.getElementById('sav-current-display').textContent = `$${state.personalSavings.toLocaleString('es-MX')} MXN`;
-      document.getElementById('sav-pct-display').textContent = `${pct}%`;
-      document.getElementById('sav-goal-display').textContent = `Meta: ${state.savingsGoalName} — $${target.toLocaleString('es-MX')} MXN`;
-      document.getElementById('sav-progress-bar').style.width = `${pct}%`;
-
-      document.getElementById('sav-edit-goal-name').value = state.savingsGoalName;
-      document.getElementById('sav-edit-balance').value = state.personalSavings;
-      document.getElementById('sav-edit-goal-target').value = target;
-
-      const listEl = document.getElementById('sav-history-list');
-      const history = state.savingsHistory || [];
-      if (history.length === 0) {
-        listEl.innerHTML = `<div style="text-align:center; padding:12px; color:var(--text-subtle); font-size:12px;">Sin movimientos registrados aún.</div>`;
+      if (firstSellerDm) {
+        selectSection('dm:' + firstSellerDm.id);
+        showToast(`Compra confirmada (${folio}) • Chat abierto con ${firstSellerDm.personName}`);
       } else {
-        listEl.innerHTML = history.slice(0, 12).map(h => `
-          <div class="history-item">
-            <div>
-              <span class="history-concept">${escapeHtml(h.concept)}</span>
-              <span class="history-date">${escapeHtml(h.date)}</span>
-            </div>
-            <span class="history-amount ${h.type}">${h.type === 'add' ? '+' : '−'}$${h.amount.toLocaleString('es-MX')}</span>
-          </div>
-        `).join('');
+        activeCartTab = 'orders';
+        renderCartDrawer();
+        if (activeSection === 'compras') renderMarketView(document.getElementById('stage-body'));
+        showToast(`Apartado confirmado (${folio})`);
       }
     }
 
@@ -4452,6 +4555,41 @@
       container.scrollTop = container.scrollHeight;
     }
 
+    function renderDirectChatView(container, dm) {
+      const quickRepliesHtml = dm.isSellerChat ? `
+        <div class="quick-reply-row">
+          <button type="button" class="quick-reply-btn" onclick="sendQuickDeliveryReply('¿Nos vemos en la cafetería del ITSH en el receso?')">☕ Vernos en cafetería</button>
+          <button type="button" class="quick-reply-btn" onclick="sendQuickDeliveryReply('¿Me lo podrías acercar al Edificio B o paso a tu salón?')">🏫 Coordinar entrega en salón</button>
+          <button type="button" class="quick-reply-btn" onclick="sendQuickDeliveryReply('¡Perfecto! Voy saliendo para allá en 5 minutos.')">🚶 Voy para allá</button>
+        </div>
+      ` : '';
+
+      container.innerHTML = `
+        <div class="view-header">
+          <div style="display:flex; align-items:center; gap:11px;">
+            <div class="msg-avatar clickable" style="width:42px; height:42px; font-size:14px; background:${dm.avBg}; color:${dm.avColor};" onclick="openUserProfile('${escapeAttr(dm.personName)}')" title="Ver perfil">${dm.initials}</div>
+            <div>
+              <h1 class="view-title" style="font-size:18.5px;">${escapeHtml(dm.personName)}</h1>
+              <p class="view-subtitle">${dm.isSellerChat ? '🛍️ Coordinación de compra y entrega • ' : ''}${escapeHtml(dm.career || 'Comunidad ITS Huetamo')}</p>
+            </div>
+          </div>
+          <div class="header-actions">
+            <span class="online-pill"><span class="online-pill-dot"></span>En línea</span>
+            <button class="btn-outline" style="padding:6px 12px; font-size:11.8px;" onclick="openUserProfile('${escapeAttr(dm.personName)}')">Ver perfil</button>
+          </div>
+        </div>
+        <div class="chat-list">${renderMessagesHtml(dm.messages, 'dm', dm.id)}</div>
+        ${quickRepliesHtml}
+      `;
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function sendQuickDeliveryReply(text) {
+      if (pushMessageToActiveChat({ text })) {
+        showToast('Mensaje de entrega enviado');
+      }
+    }
+
     function renderMessagesHtml(messages, scope, targetId) {
       if (!messages || messages.length === 0) {
         return `<div style="text-align:center; padding:32px; color:var(--text-subtle);">Aún no hay mensajes aquí. ¡Escribe el primero!</div>`;
@@ -4525,6 +4663,20 @@
           `;
         }
 
+        // 5. Resumen de pedido en chat con vendedor
+        if (m.orderCard) {
+          extraHtml += `
+            <div class="chat-order-card">
+              <div class="chat-order-head">
+                <span>🛍️ Pedido ${escapeHtml(m.orderCard.folio)}</span>
+                <span>$${m.orderCard.subtotal.toLocaleString('es-MX')} MXN</span>
+              </div>
+              <div class="chat-order-line"><strong>Artículos:</strong> ${escapeHtml(m.orderCard.itemsText)}</div>
+              <div class="chat-order-line"><strong>Método de pago:</strong> ${escapeHtml(m.orderCard.paymentMethod)}</div>
+            </div>
+          `;
+        }
+
         return `
         <div id="msg-${m.id}" class="msg-card ${m.own ? 'own-msg' : ''}">
           <div class="msg-avatar clickable" style="background: ${m.avBg}; color: ${m.avColor};" onclick="openUserProfile('${escapeAttr(m.author)}')" title="Ver perfil de ${escapeHtml(m.author)}">${m.initials}</div>
@@ -4580,6 +4732,14 @@
         grp.messages.push(newMsg);
         saveState();
         renderGroupChatView(document.getElementById('stage-body'), grp);
+        return true;
+      } else if (activeSection.startsWith('dm:')) {
+        const dmId = activeSection.replace('dm:', '');
+        const dm = (state.directChats || []).find(d => d.id === dmId);
+        if (!dm) return false;
+        dm.messages.push(newMsg);
+        saveState();
+        renderDirectChatView(document.getElementById('stage-body'), dm);
         return true;
       } else {
         const ch = state.careerChats[activeSection];
@@ -4657,6 +4817,9 @@
       if (scope === 'group') {
         const grp = state.studyGroups.find(g => g.id === targetId);
         if (grp) list = grp.messages;
+      } else if (scope === 'dm') {
+        const dm = (state.directChats || []).find(d => d.id === targetId);
+        if (dm) list = dm.messages;
       } else {
         const ch = state.careerChats[targetId];
         if (ch) list = ch.messages;
@@ -4841,27 +5004,126 @@
     }
 
     /* ==========================================================================
-       PERFILES DE USUARIO EN CHATS Y MI PERFIL INSTITUCIONAL + HORARIO
+       PERFILES DE USUARIO EN CHATS, CHATS DIRECTOS Y MI PERFIL INSTITUCIONAL
        ========================================================================== */
+    function findUserInDirectory(authorName) {
+      if (userDirectory[authorName]) return userDirectory[authorName];
+      const norm = String(authorName || '').trim().toLowerCase();
+      for (const key of Object.keys(userDirectory)) {
+        const u = userDirectory[key];
+        const uName = u.name.toLowerCase();
+        if (uName === norm || uName.startsWith(norm) || norm.startsWith(key.toLowerCase())) {
+          return u;
+        }
+      }
+      return {
+        name: authorName,
+        initials: getInitials(authorName),
+        avBg: '#E6F7F4',
+        avColor: '#0F766E',
+        role: authorName.includes('GEMA++') ? 'GEMA++' : 'ESTUDIANTE',
+        roleClass: authorName.includes('GEMA++') ? 'role-gema' : 'role-estudiante',
+        controlNo: authorName.includes('GEMA++') ? 'GEMA-ITSH-01' : '25070' + Math.floor(100 + Math.random() * 899),
+        career: 'Comunidad ITS Huetamo',
+        semester: 'Activo en EduTec',
+        email: authorName.toLowerCase().replace(/[^a-z]/g, '').slice(0, 12) + '@huetamo.tecnm.mx',
+        campus: 'ITS Huetamo'
+      };
+    }
+
+    function slugifyDmId(name) {
+      return name
+        .toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '') || 'usuario';
+    }
+
+    function getOrCreateDirectChat(personName, isSellerChat) {
+      const info = findUserInDirectory(personName);
+      const id = slugifyDmId(info.name);
+      if (!state.directChats) state.directChats = [];
+
+      let dm = state.directChats.find(d => d.id === id);
+      if (!dm) {
+        dm = {
+          id,
+          personName: info.name,
+          initials: info.initials,
+          avBg: info.avBg,
+          avColor: info.avColor,
+          role: info.role,
+          roleClass: info.roleClass,
+          career: info.career,
+          isSellerChat: Boolean(isSellerChat),
+          isNew: true,
+          messages: []
+        };
+        state.directChats.unshift(dm);
+      } else {
+        if (isSellerChat) dm.isSellerChat = true;
+        // Mover la conversación más reciente arriba en la lista de CHATS
+        state.directChats = [dm, ...state.directChats.filter(d => d.id !== id)];
+      }
+      return { dm, info };
+    }
+
+    function ensureDirectChatForSeller(sellerName, orderInfo) {
+      const { dm, info } = getOrCreateDirectChat(sellerName, true);
+      const nowStr = getCurrentTimeStr();
+      const firstName = info.name.split(' ')[0];
+
+      dm.messages.push({
+        id: 'm-ord-' + Date.now() + '-' + Math.floor(Math.random() * 100),
+        author: 'Emilio Lara Corza',
+        initials: 'EL',
+        avBg: '#E6F7F4',
+        avColor: '#0F766E',
+        role: 'GEMA++ DEV',
+        roleClass: 'role-gema',
+        time: nowStr,
+        text: `¡Hola ${firstName}! Acabo de confirmar mi compra en EduTec. ¿Cómo nos ponemos de acuerdo para la entrega?`,
+        orderCard: orderInfo,
+        own: true,
+        reactions: { like: 0, heart: 0 },
+        myReactions: {}
+      });
+
+      dm.messages.push({
+        id: 'm-rep-' + (Date.now() + 1) + '-' + Math.floor(Math.random() * 100),
+        author: info.name,
+        initials: info.initials,
+        avBg: info.avBg,
+        avColor: info.avColor,
+        role: info.role,
+        roleClass: info.roleClass,
+        time: nowStr,
+        text: `¡Hola Emilio! Ya me llegó tu pedido ${orderInfo.folio}. ¿Pasas por él o prefieres que te lo acerque a tu edificio o a la cafetería?`,
+        own: false,
+        reactions: { like: 0, heart: 0 },
+        myReactions: {}
+      });
+
+      dm.isNew = true;
+      return dm;
+    }
+
+    function startChatFromProfile(personName) {
+      closeModal('modal-user-profile');
+      const { dm } = getOrCreateDirectChat(personName, false);
+      saveState();
+      renderSidebarDirectChats();
+      selectSection('dm:' + dm.id);
+      showToast(`Chat abierto con ${dm.personName}`);
+    }
+
     function openUserProfile(authorName) {
       if (authorName === 'Emilio Lara Corza') {
         openMyProfile('datos');
         return;
       }
 
-      const info = userDirectory[authorName] || {
-        name: authorName,
-        initials: getInitials(authorName),
-        avBg: '#E6F7F4',
-        avColor: '#0F766E',
-        role: 'ESTUDIANTE',
-        roleClass: 'role-estudiante',
-        controlNo: '25070' + Math.floor(100 + Math.random() * 899),
-        career: 'Comunidad ITS Huetamo',
-        semester: 'Alumno Activo',
-        email: authorName.toLowerCase().replace(/[^a-z]/g, '').slice(0, 12) + '@huetamo.tecnm.mx',
-        campus: 'ITS Huetamo'
-      };
+      const info = findUserInDirectory(authorName);
 
       document.getElementById('user-profile-body').innerHTML = `
         <div class="profile-hero">
@@ -4898,6 +5160,10 @@
             <span class="info-cell-val">Instituto Tecnológico Superior de Huetamo (ITSH)</span>
           </div>
         </div>
+
+        <button type="button" class="btn-primary" style="width:100%; border-radius:99px; padding:10px; margin-top:4px;" onclick="startChatFromProfile('${escapeAttr(info.name)}')">
+          💬 Enviar mensaje a ${escapeHtml(info.name.split(' ')[0])}
+        </button>
       `;
 
       openModal('modal-user-profile');
@@ -5016,6 +5282,13 @@
             saveState();
             renderGroupChatView(document.getElementById('stage-body'), grp);
           }
+        } else if (scope === 'dm') {
+          const dm = (state.directChats || []).find(d => d.id === targetId);
+          if (dm) {
+            dm.messages = dm.messages.filter(m => m.id !== msgId);
+            saveState();
+            renderDirectChatView(document.getElementById('stage-body'), dm);
+          }
         } else {
           const ch = state.careerChats[targetId];
           if (ch) {
@@ -5033,6 +5306,9 @@
       if (scope === 'group') {
         const grp = state.studyGroups.find(g => g.id === targetId);
         if (grp) list = grp.messages;
+      } else if (scope === 'dm') {
+        const dm = (state.directChats || []).find(d => d.id === targetId);
+        if (dm) list = dm.messages;
       } else {
         const ch = state.careerChats[targetId];
         if (ch) list = ch.messages;
@@ -5064,9 +5340,20 @@
     function togglePhoneMode() {
       document.body.classList.toggle('phone-mode');
       const isPhone = document.body.classList.contains('phone-mode');
-      document.getElementById('sim-btn-label').textContent = isPhone ? 'Vista Escritorio' : 'Simular Vista Celular';
       closeDrawer();
+      showToast(isPhone ? 'Vista Celular activada (Alt + M o Alt + C para volver)' : 'Vista Escritorio activada');
     }
+
+    // Atajos de teclado: Alt + M o Alt + C alternan entre Vista Celular y Vista Escritorio
+    document.addEventListener('keydown', function (e) {
+      if (e.altKey && !e.ctrlKey && !e.metaKey) {
+        const key = (e.key || '').toLowerCase();
+        if (key === 'm' || key === 'c') {
+          e.preventDefault();
+          togglePhoneMode();
+        }
+      }
+    });
 
     function toggleDrawer() {
       document.getElementById('sidebar-left').classList.toggle('open');
